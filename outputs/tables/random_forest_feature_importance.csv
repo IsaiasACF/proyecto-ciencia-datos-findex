@@ -1,0 +1,11 @@
+caracteristica_transformada,variable_original,etiqueta_visual,descripcion,importancia,porcentaje
+edad__age,age,Edad,Edad (numérica continua),0.28182401271860585,28.182401271860584
+categorias__mobileowner_1,mobileowner,Tiene teléfono móvil,Tiene celular (ref.: No tiene),0.22010540250618482,22.010540250618483
+categorias__educ_3,educ,Educación: Terciaria o más,Terciaria o más (ref.: Primaria o menos),0.14446904447646283,14.446904447646283
+categorias__inc_q_5,inc_q,Ingreso: Quintil 5,Quintil 5 (ref.: Quintil 1),0.1423324372205256,14.23324372205256
+categorias__educ_2,educ,Educación: Secundaria,Secundaria (ref.: Primaria o menos),0.08013676886058119,8.013676886058118
+categorias__emp_in_1,emp_in,En fuerza laboral,En fuerza laboral (ref.: Fuera),0.06045474112734892,6.045474112734892
+categorias__inc_q_4,inc_q,Ingreso: Quintil 4,Quintil 4 (ref.: Quintil 1),0.028860281606214247,2.8860281606214246
+categorias__female_2,female,Mujer,Mujer (ref.: Hombre),0.020267735409124948,2.0267735409124947
+categorias__inc_q_3,inc_q,Ingreso: Quintil 3,Quintil 3 (ref.: Quintil 1),0.0129297078539961,1.29297078539961
+categorias__inc_q_2,inc_q,Ingreso: Quintil 2,Quintil 2 (ref.: Quintil 1),0.008619868220955392,0.8619868220955392
