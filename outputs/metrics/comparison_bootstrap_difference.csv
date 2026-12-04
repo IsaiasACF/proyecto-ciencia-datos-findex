@@ -1,0 +1,3 @@
+,Diferencia observada (RF ajustado − logística),IC 95 % inferior,IC 95 % superior
+ROC-AUC,0.0124,0.005,0.0195
+Accuracy,0.0116,0.0008,0.023
