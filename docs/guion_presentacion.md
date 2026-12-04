@@ -20,7 +20,7 @@
 - **Duración total:** ~1.550 palabras, unos **10–11 min** a ritmo normal, dentro del máximo de 15. No hace falta recortar. Si van atrasados, se pueden saltar las frases entre corchetes [ ].
 - **Pases (🔁):** son tres, al final de las láminas 2, 4 y 6. Quien recibe el pase no repite el saludo: parte directo con su primera frase.
 - **La pauta exige explicar cada figura y tabla al mostrarla.** Por eso el guion dice **«este gráfico muestra…»** cada vez que aparece una. No las salten.
-- **Antes de empezar:** abrir `presentacion.html` **desde la carpeta `docs/` del repositorio**, porque las imágenes usan rutas `../outputs/figures/`.
+- **Antes de empezar:** `presentacion.html` trae las imágenes incrustadas, así que se puede abrir directamente en el navegador (sirve descargar solo ese archivo). El texto en pantalla es breve a propósito: el detalle va en lo que se dice.
 - **Controles:**
   - `F`: pantalla completa.
   - **`Av Pág` / `Re Pág`**: avanzar / retroceder. Es lo más seguro y es lo que envía un presentador inalámbrico.
@@ -99,11 +99,11 @@
 
 ### Diapositiva 5 · Modelos sin país — **Expositor A (Rodrigo)** *(~85 s)*
 
-**En pantalla:** tabla de métricas de los 4 modelos y panel con 2 pestañas: *Curvas ROC* e *Importancia por permutación*.  
+**En pantalla:** tabla de métricas (accuracy, AUC, sensibilidad) de los 4 modelos y panel con 2 pestañas: *Curvas ROC* e *Importancia por permutación*.  
 **Acción:** empezar en *Curvas ROC* → **clic en «Importancia por permutación»** donde lo indica el guion.  
 **Cubre de la pauta:** (5) Resultados: métricas de todos los modelos y capacidad predictiva.
 
-> «**Esta tabla** muestra el desempeño de los cuatro modelos en el conjunto de prueba, con accuracy, ROC-AUC, F1 y sensibilidad para detectar a las personas sin cuenta.
+> «**Esta tabla** muestra el desempeño de los cuatro modelos en el conjunto de prueba, con accuracy, ROC-AUC y sensibilidad para detectar a las personas sin cuenta.
 >
 > El **baseline** acierta el **50%** pero no detecta a nadie sin cuenta, así que sirve solo como piso. El **Random Forest base** sobreajusta: árboles sin límite de profundidad memorizan el entrenamiento y quedan con un AUC de **0,645**, por debajo de la **logística**, que llega a **0,698**. Al limitar la profundidad, el **Random Forest ajustado** sube a **0,711** y es el mejor sin país.
 >
