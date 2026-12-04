@@ -60,10 +60,10 @@
   ],
   "threshold_class_1": "P(account_fin=1) > 0.5",
   "positive_class_for_detection": 0,
-  "python": "3.12.3",
+  "python": "3.11.0",
   "packages": {
     "pandas": "3.1.1",
-    "numpy": "2.5.4",
+    "numpy": "2.4.6",
     "scikit-learn": "1.9.1",
     "matplotlib": "3.11.2",
     "joblib": "1.6.0"
@@ -77,8 +77,8 @@
     "outputs/metrics/random_forest_confusion_matrix.csv": "b1ed58af3e5c7984e5b5479c6c699c885114b0331d270ec96b684aaf3496f7bf",
     "outputs/metrics/random_forest_roc_points.csv": "9bc26269461bc9fc26d635f31fc08adacfd1ba3c6780e3e3933586d34aab0e3c",
     "outputs/metrics/random_forest_model_comparison.csv": "87c337444fce9e6b40e06b35984e3d0a621996fcce3880e0d7be80e335466555",
-    "outputs/figures/random_forest_confusion_matrix.png": "ce5fab8bee30661e4e63929d554507dd5ee91ca79912887b552ad294d4b1a342",
-    "outputs/figures/random_forest_roc_curve.png": "f1897238a592c5620c8b1ca08dfd4d546849fddb625816aadf1d86c953eef230"
+    "outputs/figures/random_forest_confusion_matrix.png": "4d9485286f4efbee6ffd0f23219af0f0dc95c843dca5773b4c3044ed83f8a92f",
+    "outputs/figures/random_forest_roc_curve.png": "455fcea3250fc1ae8ec62fc8073c9b3dea518782b08b55903a4d6bdd442fc47f"
   },
   "model_file": "models/random_forest_base.joblib",
   "checks": "Sin faltantes; mismos índices y orden train/test; pipeline solo train; métricas y matriz coherentes; pipeline recargada; insumos intactos"

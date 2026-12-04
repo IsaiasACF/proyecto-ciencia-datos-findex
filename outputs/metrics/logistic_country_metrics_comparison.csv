@@ -1,0 +1,5 @@
+modelo,Accuracy,ROC-AUC,F1 macro,Sensibilidad (sin cuenta),Especificidad (sin cuenta),Omitidos sin cuenta (FN),Con cuenta clasificados sin cuenta (FP)
+Baseline mayoritario,0.5013,0.5,0.3339,0.0,1.0,1888,0
+Regresión logística (sin país),0.6416,0.6981,0.6414,0.6229,0.6602,712,645
+Random Forest ajustado (sin país),0.6532,0.7105,0.6532,0.651,0.6554,659,654
+Regresión logística (con país),0.6859,0.7547,0.6859,0.6817,0.6902,601,588

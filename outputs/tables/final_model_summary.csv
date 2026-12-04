@@ -1,0 +1,7 @@
+Modelo,Especificación de Predictores,Accuracy,F1-Macro,ROC-AUC,Sensibilidad (Sin cuenta),Especificidad (Sin cuenta)
+Baseline mayoritario,Sin predictores,0.501321,0.333919,0.5,0.0,1.0
+Regresión logística base,Solo sociodemográficas (6 variables),0.641574,0.641426,0.698089,0.622881,0.660169
+Regresión logística con país,6 sociodemográficas + 19 dummies de país,0.6862123613312203,0.6861997513468712,0.7547637399314175,0.6816737288135594,0.69072708113804
+Random Forest base,Solo sociodemográficas (sin ajuste),0.606445,0.606008,0.644661,0.574682,0.63804
+Random Forest ajustado,Solo sociodemográficas (optimizado),0.653196,0.653191,0.710537,0.650953,0.655427
+Random Forest con país,6 sociodemográficas + 19 dummies de país,0.6798732171156894,0.6798531155183154,0.7468957064528228,0.673728813559322,0.6859852476290832
