@@ -2,149 +2,205 @@
 
 **Proyecto:** Brechas de Inclusión Financiera en América Latina y el Caribe (Global Findex 2017)  
 **Integrantes (Grupo 10):** Isaías Carte y Rodrigo Ramírez  
-**Archivo asociado:** `docs/presentacion.html` (8 diapositivas interactivas)
+**Archivo asociado:** `docs/presentacion.html` (8 diapositivas expuestas + 1 de referencias)  
+**Pauta:** INF-396, Proyecto final, parte 2. La presentación vale 70 pts, dura como máximo 15 min (10 min bastan), expone todo el grupo y la comunicación de cada integrante se evalúa por separado.
 
 ---
 
 ## Guía rápida para exponer
 
-- **Duración estimada:** **7 a 8 minutos** en formato completo (aprox. 50–60 s por diapositiva). Si el tiempo límite es **5 minutos**, usar los párrafos marcados como *«Versión corta»* o acortar los detalles descriptivos de las diapositivas 2 y 3.
-- **Reparto sugerido (2 expositores):**
-  - **Expositor 1 (Diapositivas 1 a 4):** Problema, datos, EDA y metodología (~3,5 min).
-  - **Expositor 2 (Diapositivas 5 a 8):** Resultados sin país, impacto del país, interpretabilidad/permutación y conclusiones/equidad (~4 min).
-- **Controles de `presentacion.html` durante la charla:**
-  - `F`: activar/desactivar pantalla completa.
-  - `→` / `←` (o barra espaciadora): avanzar / retroceder diapositivas.
-  - **Clic en pestañas** (Diapositivas 5, 6 y 7): alternar entre gráficos sin salir de la lámina.
-  - **Clic sobre cualquier gráfico**: abrir vista ampliada (`Esc` para cerrar) si el jurado pide ver un número de cerca.
+- **Reparto (alternado):**
+
+  | Expositor | Láminas | Tiempo aprox. | Qué parte de la pauta cubre |
+  |---|---|---|---|
+  | **Expositor A · Rodrigo** | **1, 2, 5, 6** | ~5 min 15 s | Motivación, objetivos, datos, resultados (modelos sin país y con país) |
+  | **Expositor B · Isaías** | **3, 4, 7, 8** | ~5 min 20 s | Datos (EDA), metodología, resultados (interpretación), conclusiones y limitaciones |
+
+  - Si los nombres van al revés, basta con intercambiarlos en los **tres pases** marcados con 🔁.
+- **Duración total:** ~1.550 palabras, unos **10–11 min** a ritmo normal, dentro del máximo de 15. No hace falta recortar. Si van atrasados, se pueden saltar las frases entre corchetes [ ].
+- **Pases (🔁):** son tres, al final de las láminas 2, 4 y 6. Quien recibe el pase no repite el saludo: parte directo con su primera frase.
+- **La pauta exige explicar cada figura y tabla al mostrarla.** Por eso el guion dice **«este gráfico muestra…»** cada vez que aparece una. No las salten.
+- **Antes de empezar:** abrir `presentacion.html` **desde la carpeta `docs/` del repositorio**, porque las imágenes usan rutas `../outputs/figures/`.
+- **Controles:**
+  - `F`: pantalla completa.
+  - **`Av Pág` / `Re Pág`**: avanzar / retroceder. Es lo más seguro y es lo que envía un presentador inalámbrico.
+  - ⚠️ **Trampa del foco:** después de hacer clic en una **pestaña** (láminas 5, 6 y 7), `→`/`←` **cambian de pestaña y no de lámina**, y la barra espaciadora no avanza. Usar **`Av Pág`** o hacer clic en una zona vacía antes de usar `→`.
+  - Clic en un gráfico: vista ampliada (`Esc` para cerrar).
+- **La lámina 9 (Referencias)** no se expone: queda de respaldo y en el PDF que se sube al Aula.
+- `docs/presentacion_5_minutos.md` quedó **obsoleto**: la pauta da hasta 15 minutos y ese documento usa otra estructura de láminas.
 
 ---
 
-## Guion paso a paso (Diapositivas 1 a 8)
+## Guion paso a paso
 
-### Diapositiva 1 · Portada y Resumen Ejecutivo *(~45 s — Expositor 1)*
+### Diapositiva 1 · Portada, motivación y objetivos — **Expositor A (Rodrigo)** *(~70 s)*
 
-**En pantalla:** Título, 4 KPIs principales (`18.927` adultos, `50,1%` con cuenta, salto `0,711 → 0,755` en ROC-AUC, brecha `11,1×` entre países) y diagrama del flujo reproducible en 5 etapas.
+**En pantalla:** título; motivación y objetivo general; 4 KPIs (`18.927`, `50,1%`, `0,698 → 0,755`, `11,1×`); objetivos específicos OE1–OE3 sobre el flujo de 5 etapas.  
+**Cubre de la pauta:** (1) Motivación, contexto e importancia · (2) Objetivos.
 
-> **Guion:**  
-> «Buenos días/tardes. Somos el Grupo 10, Isaías Carte y Rodrigo Ramírez, y hoy presentamos nuestro análisis sobre **brechas de inclusión financiera en América Latina y el Caribe** usando los microdatos de *Global Findex 2017*.
+> «Buenos días/tardes. Somos el Grupo 10, Isaías Carte y Rodrigo Ramírez.
 >
-> Nuestra pregunta central es doble: **qué tan bien podemos predecir si un adulto tiene una cuenta financiera formal usando solo atributos individuales**, y **qué cambia cuando incorporamos el país donde vive**.
+> **¿Por qué importa este problema?** Tener una cuenta en una institución financiera formal permite ahorrar de forma segura, recibir pagos y acceder a crédito. Sin embargo, según el Banco Mundial, en América Latina y el Caribe **casi la mitad de los adultos no tiene una cuenta** (Demirgüç-Kunt et al., 2018).
 >
-> Como resumen anticipado en los indicadores de pantalla: trabajamos con **18.927 adultos de 20 economías** de la región, donde la muestra está prácticamente balanceada (**50,1%** con cuenta; **54,5%** al ponderar por población). Nuestro hallazgo principal es que **incorporar el país hace saltar el ROC-AUC de 0,711 a 0,755**, revelando diferencias ajustadas de hasta **11,1 veces** entre economías. Abajo resumimos el flujo reproducible de cinco etapas que estructura toda la exposición.»
+> **Nuestro objetivo general** es predecir y explicar quién tiene cuenta usando atributos individuales, y medir cuánto aporta el país donde vive la persona. Lo dividimos en **tres objetivos específicos**, que ven abajo sobre el flujo del proyecto: **primero**, depurar los datos y describir las brechas; **segundo**, comparar una regresión logística con Random Forest usando seis predictores individuales; y **tercero**, medir qué cambia cuando agregamos el país.
+>
+> Los cuatro indicadores de arriba adelantan el resultado: trabajamos con **18.927 adultos de 20 economías**, la mitad con cuenta. Al agregar el país, la regresión logística sube su ROC-AUC de **0,698 a 0,755**, y aparecen diferencias de hasta **11 veces** entre países con el mismo perfil individual.»
 
 ---
 
-### Diapositiva 2 · 01 · Datos y Alcance Geográfico *(~55 s — Expositor 1)*
+### Diapositiva 2 · Datos y alcance geográfico — **Expositor A (Rodrigo)** *(~70 s)*
 
-**En pantalla:** Definición de `account_fin`, alcance de 20 economías, depuración de 121 filas, 6 chips de predictores individuales y gráfico de barras por país (`account_by_country.png`).
+**En pantalla:** variable objetivo, cobertura, depuración, 6 chips de predictores, fuente, y gráfico de barras por país.  
+**Cubre de la pauta:** (3) Datos · (4) Entradas y salida.
 
-> **Guion:**  
-> «Partimos de la encuesta global del Banco Mundial con casi 155 mil adultos y acotamos el universo a **20 economías de América Latina y el Caribe** para evitar que diferencias entre continentes distorsionen el análisis. Además de las 17 economías etiquetadas como LAC en `regionwb`, incorporamos por criterio geográfico a **Chile, Uruguay y Trinidad y Tobago**, que el Banco Mundial agrupa aparte por ser economías de ingreso alto.
+> «Los datos son los microdatos de **Global Findex 2017** del Banco Mundial: una encuesta a unos **155 mil adultos** de 144 economías. Nos quedamos con **20 economías de América Latina y el Caribe**: las 17 que el Banco Mundial etiqueta como LAC, más Chile, Uruguay y Trinidad y Tobago, que figuran aparte por ser de ingreso alto.
 >
-> En limpieza fuimos estrictos: los códigos de *no sabe* y *no responde* en educación y tenencia de móvil se recodificaron como faltantes, y junto a 18 edades ausentes descartamos solo **121 registros, es decir, un 0,64%** de la base.
+> Recodificamos las respuestas *no sabe* y *no responde* como faltantes y descartamos solo **121 registros, un 0,64%**.
 >
-> Nuestra variable objetivo es `account_fin` (1 si tiene cuenta formal, 0 si no) y el modelo base usa **seis predictores individuales**: edad, educación, quintil de ingreso dentro del país, tenencia de teléfono móvil, participación en la fuerza laboral y sexo.
+> **La salida** que queremos predecir es `account_fin`: 1 si la persona tiene cuenta formal y 0 si no. **Las entradas** son los seis predictores de los recuadros: **edad, educación, quintil de ingreso dentro del país, tenencia de celular, participación laboral y sexo**.
 >
-> Como anticipa el gráfico de la derecha, ya a nivel descriptivo la heterogeneidad nacional es enorme: la tenencia ponderada va desde **28,1% en Haití** hasta **80,8% en Trinidad y Tobago**, una brecha de **52,8 puntos porcentuales**.»
+> **Este gráfico** muestra el porcentaje de adultos con cuenta en cada economía, ponderado por población. Cada barra es un país y el eje horizontal es el porcentaje con cuenta. La diferencia es enorme: va desde **28% en Haití** hasta **81% en Trinidad y Tobago**, más de 50 puntos.
+>
+> 🔁 Antes de modelar, **Isaías** nos muestra qué brechas aparecen en los datos.»
 
 ---
 
-### Diapositiva 3 · 02 · Análisis Exploratorio (EDA) *(~50 s — Expositor 1)*
+### Diapositiva 3 · Análisis exploratorio (EDA) — **Expositor B (Isaías)** *(~60 s)*
 
-**En pantalla:** Gráficos de tenencia por educación (`account_by_education.png`) y por quintil de ingreso (`account_by_income.png`), más 4 tarjetas KPI (móvil, fuerza laboral, edad no lineal, sexo).
+**En pantalla:** dos gráficos de barras (educación y quintil de ingreso) y 4 tarjetas (móvil, fuerza laboral, edad, sexo).  
+**Cubre de la pauta:** (3) Datos (gráficos) · primer hallazgo descriptivo.
 
-> **Guion:**  
-> «Antes de modelar, exploramos las brechas marginales ponderadas por población para las seis variables individuales.
+> «Exploramos cómo cambia la tenencia de cuenta según cada variable, ponderando por población.
 >
-> Arriba vemos los dos gradientes más marcados: en **educación**, la tenencia sube **33,7 puntos** desde primaria o menos (**43,8%**) hasta terciaria o más (**77,5%**); y en **ingreso**, crece de forma estrictamente monotónica **34,8 puntos** desde el quintil más pobre (**39,0%**) hasta el más rico (**73,8%**).
+> **El gráfico de la izquierda** muestra el porcentaje con cuenta según nivel educativo: sube de **43,8%** en primaria o menos a **77,5%** en educación terciaria, unos **34 puntos**. **El de la derecha** muestra lo mismo por quintil de ingreso: crece en cada escalón, de **39%** en el quintil más pobre a **74%** en el más rico, unos **35 puntos**. Son las dos brechas más marcadas.
 >
-> Abajo aparecen las otras cuatro variables: tener **teléfono móvil** marca una diferencia de **+26,5 puntos** y estar en la **fuerza laboral** de **+16,1 puntos**. Dos detalles clave para los modelos que vienen: primero, la **edad tiene un comportamiento no lineal** —crece fuerte entre los 15–24 años y los 25–34, y luego se estabiliza—; y segundo, la brecha por **sexo** es mucho menor, de **6,2 puntos** a nivel marginal.»
+> En las tarjetas de abajo, tener **celular** suma **26,5 puntos** y estar en la **fuerza laboral**, **16**. Hay dos detalles importantes para los modelos. La **edad no es lineal**: la tenencia sube de **39%** entre los 15 y 24 años a **62%** entre los 25 y 34, y después **baja a cerca de 55%**, una U invertida. Y la brecha por **sexo** es pequeña, de **6 puntos**.»
 
 ---
 
-### Diapositiva 4 · 03 · Metodología y Validación *(~55 s — Expositor 1)*
+### Diapositiva 4 · Metodología y validación — **Expositor B (Isaías)** *(~75 s)*
 
-**En pantalla:** Tres columnas (Partición e integridad, Modelos sin país, Extensión con país y rigor) y recuadro inferior de reproducibilidad.
+**En pantalla:** tres columnas (partición, modelos sin país, extensión con país), recuadro «Entradas → salida» y nota de métodos citados.  
+**Cubre de la pauta:** (4) Metodología: modelos, entradas y salida · citar los métodos.
 
-> **Guion:**  
-> «Para comparar los algoritmos de forma justa y sin fuga de datos, definimos un protocolo común.
+> «Para comparar los modelos de forma justa usamos el mismo protocolo para todos.
 >
-> Primero, fijamos una **partición estratificada 80/20** (`random_state=42`): **15.141 personas** para entrenamiento y **3.786** para prueba, guardando los índices exactos en disco. Todo el preprocesamiento —centrar la edad en su media de entrenamiento de **41,88 años** y aplicar codificación One-Hot con categorías de referencia— se ajusta exclusivamente dentro del conjunto de entrenamiento. Evaluamos sin pesos muestrales, con umbral **0,5**, y definimos **“sin cuenta” (clase 0)** como clase positiva para medir la sensibilidad, ya que en política pública interesa detectar a la población excluida.
+> **Primero**, una sola partición **estratificada 80/20**: **15.141 personas** para entrenar y **3.786** para probar. Todo el preprocesamiento se ajusta solo con el conjunto de entrenamiento, para evitar fuga de datos. Tomamos como clase positiva a las personas **sin cuenta**, porque en política pública interesa detectar a quienes están excluidos.
 >
-> Segundo, con las 6 variables individuales comparamos un **baseline mayoritario**, una **regresión logística con regularización L2** (`C=1`, solver L-BFGS) y dos versiones de **Random Forest**: una base y una ajustada mediante búsqueda aleatoria con validación cruzada de 5 folds en entrenamiento.
+> **Segundo**, con los seis predictores comparamos cuatro modelos: un **baseline** que siempre predice «con cuenta», una **regresión logística** con regularización L2 (Hosmer et al., 2013) y dos **Random Forest** (Breiman, 2001). El primero usa los parámetros por defecto y el segundo está ajustado con validación cruzada de 5 folds.
 >
-> Tercero, extendimos la logística agregando **19 variables indicadoras de país**, usando **Argentina** como referencia por estar cerca del promedio regional, y validamos todo con 5-fold CV, **bootstrap pareado** de 2.000 remuestreos, **importancia por permutación** con 30 repeticiones y una prueba de sensibilidad con `C=100`. Le doy el pase a [nombre del Expositor 2] para los resultados.»
+> **Tercero**, extendimos la logística agregando **19 indicadoras de país**, con Argentina como referencia, y validamos con validación cruzada, **bootstrap pareado** de 2.000 remuestreos e **importancia por permutación**. Todo está implementado en scikit-learn.
+>
+> Como resume el recuadro de abajo: **la entrada** son los seis atributos, más el país en la extensión; **la salida** es la probabilidad de tener cuenta, que clasificamos con un umbral de 0,5.
+>
+> 🔁 **Rodrigo** les presenta los resultados.»
 
 ---
 
-### Diapositiva 5 · 04 · Modelos Base (Solo 6 Predictores Individuales) *(~60 s — Expositor 2)*
+### Diapositiva 5 · Modelos sin país — **Expositor A (Rodrigo)** *(~85 s)*
 
-**En pantalla:** Tabla de desempeño sin país, puntos clave y panel derecho con 2 pestañas: **Curvas ROC** e **Importancia por permutación**.  
-**Acción interactiva:** Empezar en *Curvas ROC*; al hablar de las variables y la edad no lineal, **hacer clic en la pestaña «Importancia por permutación»**.
+**En pantalla:** tabla de métricas de los 4 modelos y panel con 2 pestañas: *Curvas ROC* e *Importancia por permutación*.  
+**Acción:** empezar en *Curvas ROC* → **clic en «Importancia por permutación»** donde lo indica el guion.  
+**Cubre de la pauta:** (5) Resultados: métricas de todos los modelos y capacidad predictiva.
 
-> **Guion:**  
-> «Partimos evaluando qué logran los modelos usando solo los seis atributos individuales en el conjunto de prueba.
+> «**Esta tabla** muestra el desempeño de los cuatro modelos en el conjunto de prueba, con accuracy, ROC-AUC, F1 y sensibilidad para detectar a las personas sin cuenta.
 >
-> Todos superan ampliamente al baseline mayoritario, que acierta el **50,1%** y detecta **0%** de las personas sin cuenta. Sin embargo, llama la atención que el **Random Forest base rinde peor que la regresión logística** (AUC de **0,645** frente a **0,698**): al crecer árboles sin límite de profundidad sobre seis variables discretas, sobreajusta al entrenamiento.
+> El **baseline** acierta el **50%** pero no detecta a nadie sin cuenta, así que sirve solo como piso. El **Random Forest base** sobreajusta: árboles sin límite de profundidad memorizan el entrenamiento y quedan con un AUC de **0,645**, por debajo de la **logística**, que llega a **0,698**. Al limitar la profundidad, el **Random Forest ajustado** sube a **0,711** y es el mejor sin país.
 >
-> Al regularizarlo —limitando profundidad a 8 y exigiendo al menos 15 casos por hoja— el **Random Forest ajustado** recupera **6,6 puntos** de AUC y lidera los modelos sin país con **0,711** de AUC y **65,3%** de accuracy. Aun así, como ven en las curvas ROC, su ventaja sobre la logística es real pero pequeña: **+1,2 puntos** de AUC.
+> **El gráfico de las curvas ROC** muestra cuánto separa cada modelo a quienes tienen cuenta de quienes no; mientras más arriba a la izquierda, mejor. La logística y el Random Forest ajustado van casi juntos: la ventaja del bosque es real, porque el bootstrap la confirma, pero pequeña: **1,2 puntos**.
 >
-> *(Clic en pestaña «Importancia por permutación»)*  
-> ¿Por qué gana levemente el Random Forest? Al ver la importancia por permutación, ambos modelos coinciden en que **educación** lidera y **sexo** casi no aporta, pero la **edad pesa más en Random Forest (0,049 vs 0,033)** porque el bosque sí logra capturar esa curva no lineal de la edad que vimos en el EDA.»
+> En términos de capacidad, un AUC cercano a **0,70** es una **discriminación moderada**: con solo seis atributos individuales, ningún modelo predice muy bien.
+>
+> *(Clic en «Importancia por permutación»)*  
+> **Este gráfico** muestra cuánto cae el AUC si desordenamos cada variable. Explica la pequeña ventaja del bosque: en ambos modelos pesan sobre todo **educación**, **edad** y **celular**, pero la **edad** pesa más en el Random Forest (**0,049 frente a 0,033**), porque el bosque sí captura la U invertida que vimos en el EDA.»
 
 ---
 
-### Diapositiva 6 · 05 · Regresión Logística con País *(~60 s — Expositor 2)*
+### Diapositiva 6 · Logística con país — **Expositor A (Rodrigo)** *(~85 s)*
 
-**En pantalla:** Tabla comparativa (Logística sin país, RF ajustado sin país, Logística con país), resultados de bootstrap/CV y panel derecho con 2 pestañas: **Curva ROC comparada** y **Matrices de confusión**.  
-**Acción interactiva:** Empezar en *Curva ROC comparada*; al mencionar los 111 excluidos adicionales detectados, **hacer clic en la pestaña «Matrices de confusión»**.
+**En pantalla:** tabla comparativa con especificidad y panel con 2 pestañas: *Curva ROC comparada* y *Matrices de confusión*.  
+**Acción:** empezar en *Curva ROC comparada* → **clic en «Matrices de confusión»** donde lo indica el guion.  
+**Cubre de la pauta:** (5) Resultados: **hallazgo 1** y métricas del modelo con país.
 
-> **Guion:**  
-> «Ahora bien, ¿qué ocurre cuando en vez de cambiar a un algoritmo más complejo, mantenemos la regresión logística pero le entregamos el **país de residencia**?
+> «Aquí está nuestro **primer hallazgo principal**. ¿Qué pasa si, en vez de cambiar a un algoritmo más complejo, le damos a la misma logística el **país** donde vive la persona?
 >
-> El salto es categórico: el ROC-AUC sube **5,67 puntos** frente a la logística sin país —de **0,698** a **0,755**—, lo que representa **4,5 veces más ganancia** que haber pasado de logística a Random Forest ajustado. De hecho, la logística con país supera al Random Forest sin país por **4,4 puntos** de AUC y **3,3 puntos** de accuracy, con intervalos de confianza bootstrap estrictamente positivos.
+> **La tabla** compara la logística sin país, el mejor Random Forest y la logística con país. El ROC-AUC sube de **0,698 a 0,755**: **5,7 puntos**, unas **4,5 veces** lo que ganamos al pasar a Random Forest. También supera al Random Forest por **4,4 puntos**, y el bootstrap confirma ambas diferencias. La validación cruzada da **0,752**, casi lo mismo que en prueba, así que agregar 19 variables no produjo sobreajuste.
 >
-> Además, la validación cruzada de 5 folds entrega **0,752 ± 0,005**, confirmando que sumar 19 variables indicadoras de país no produce sobreajuste.
+> **En la curva ROC** se ve: la curva verde, la logística con país, queda por encima de las otras en todo el rango.
 >
-> *(Clic en pestaña «Matrices de confusión»)*  
-> En términos concretos, si miramos las matrices de confusión, las personas **sin cuenta que el modelo omitía** —los falsos negativos— caen de **712 a 601**. Detectamos **111 personas excluidas adicionales**, llevando la sensibilidad de **62,3% a 68,2%**, y al mismo tiempo mejorando la especificidad de **66,0% a 69,0%**.»
+> *(Clic en «Matrices de confusión»)*  
+> **Estas matrices** cruzan la clase real, en las filas, con la predicha, en las columnas, para la logística sin y con país. Lo importante es la celda de arriba a la derecha: las personas sin cuenta que el modelo no detecta bajan de **712 a 601**, es decir, **111 personas excluidas más** detectadas. La sensibilidad sube de **62% a 68%** sin empeorar la especificidad, que sube de 66% a 69%.
+>
+> 🔁 **Isaías** explica por qué el país cambia tanto el modelo y cierra con las conclusiones.»
 
 ---
 
-### Diapositiva 7 · 06 · Interpretabilidad y Sesgos Composicionales *(~70 s — Expositor 2)*
+### Diapositiva 7 · Interpretabilidad y efecto país — **Expositor B (Isaías)** *(~85 s)*
 
-**En pantalla:** Izquierda: cambio en Odds Ratios individuales (`logistic_country_coefficients_shift.png`). Derecha (2 pestañas): **Odds Ratios por país** y **Permutación con país**.  
-**Acción interactiva:** Explicar izquierda → explicar *Odds Ratios por país* → **hacer clic en «Permutación con país»**.
+**En pantalla:** izquierda, el cambio en Odds Ratios individuales; derecha, 2 pestañas: *Odds Ratios por país* y *Permutación con país*.  
+**Acción:** explicar la izquierda → *Odds Ratios por país* → **clic en «Permutación con país»**.  
+**Cubre de la pauta:** (5) Resultados: **hallazgo 2**, la capacidad de la logística para inferir.
 
-> **Guion:**  
-> «La ventaja de la regresión logística es que podemos abrir el modelo y entender **qué ocurre al controlar por país**.
+> «La ventaja de la regresión logística es que podemos abrir el modelo y ver **qué cambia al controlar por país**. Este es nuestro **segundo hallazgo**.
 >
-> En el gráfico izquierdo comparamos los Odds Ratios de los atributos individuales antes y después de incluir el país. Primero, ningún predictor cambia de signo —y verificamos que son estables con `C=100`—. Segundo, aparecen dos desplazamientos muy reveladores: el **quintil 5 de ingreso sube un 16%** (su OR pasa de **2,33 a 2,70**, superando al teléfono móvil) y la **participación laboral sube casi 8%**. Esto pasa porque los quintiles se miden *dentro de cada país*: antes, mezclar economías distintas atenuaba su efecto real. En contraste, **teléfono móvil (−9,9%)** y **edad (−27,4% en el coeficiente $\beta$)** se atenúan, porque sin la variable país estaban actuando parcialmente como *proxies* del nivel de desarrollo y estructura demográfica de cada economía.
+> **El gráfico de la izquierda** muestra los Odds Ratios de cada atributo: el círculo azul es sin país y el rombo verde, con país; a la derecha de la línea roja, la variable aumenta la probabilidad de tener cuenta. Ningún efecto cambia de dirección. Pero el **quintil más rico se fortalece un 16%**, de **2,33 a 2,70**, porque los quintiles se miden *dentro* de cada país y, al mezclar países, ese efecto se diluía. En cambio, el **celular** baja un **10%** y el coeficiente de la **edad**, un **27%**: sin el país en el modelo, estas variables estaban reemplazando en parte al país.
 >
-> En el gráfico derecho vemos el efecto país puro, manteniendo idéntico el perfil individual frente a Argentina (`OR = 1`): una persona en **Trinidad y Tobago** tiene un OR de **3,88** y en **Nicaragua** de **0,35** —una brecha de **11,1 veces** atribuible al contexto nacional.
+> **El gráfico de la derecha** muestra el efecto del país a igualdad de perfil individual, comparado con Argentina, que vale 1. Una persona en **Trinidad y Tobago** tiene un OR de **3,88** y en **Nicaragua** de **0,35**: **11 veces** de diferencia solo por el país donde vive.
 >
-> *(Clic en pestaña «Permutación con país»)*  
-> Finalmente, en la importancia por permutación, **País** pasa a dominar ampliamente con una caída de **0,103 en ROC-AUC**, casi triplicando a **Educación (0,037)** y **Quintil de ingreso (0,032)**, mientras teléfono y edad ceden protagonismo.»
+> *(Clic en «Permutación con país»)*  
+> Y **en la importancia por permutación**, el **país** pasa a ser por lejos la variable más importante: desordenarlo hace caer el AUC en **0,103**, casi el triple que educación y más del triple que ingreso.»
 
 ---
 
-### Diapositiva 8 · 07 · Conclusiones, Limitaciones y Equidad *(~60 s — Expositor 2)*
+### Diapositiva 8 · Conclusiones, limitaciones y equidad — **Expositor B (Isaías)** *(~100 s)*
 
-**En pantalla:** Tres recuadros (Elección de modelo, Limitaciones clave, Riesgo de equidad) y gráfico de cambio en Accuracy por economía (`logistic_country_slice_accuracy.png`).
+**En pantalla:** tres recuadros (elección de modelo, limitaciones, riesgo de equidad) y gráfico del cambio en accuracy por economía.  
+**Cubre de la pauta:** (6) Conclusiones y limitaciones · **hallazgo 3**.
 
-> **Guion:**  
-> «Para cerrar, tres conclusiones prácticas y una advertencia fundamental de equidad.
+> «Para cerrar, tres conclusiones.
 >
-> **Primero, elección de modelo:** si solo contamos con atributos individuales, **Random Forest ajustado** predice ligeramente mejor (AUC 0,711), aunque la logística casi lo iguala explicando sus coeficientes. Dentro de las 20 economías estudiadas, la **regresión logística con país** domina con claridad (AUC 0,755) y mantiene total transparencia.
+> **Uno, qué modelo usar.** Si solo tenemos atributos individuales, el **Random Forest ajustado** predice un poco mejor (0,711), aunque la logística casi lo iguala y además se puede interpretar. Si conocemos el país, la **logística con país** es la mejor (0,755) y sigue siendo transparente.
 >
-> **Segundo, limitaciones:** incluso con país, el modelo todavía omite al **31,8% de las personas sin cuenta**. Esto refleja un techo de información: nuestros datos miden características de *demanda*, pero no capturan barreras de *oferta* como comisiones, distancia a sucursales, burocracia o informalidad. Además, son datos observacionales de **2017** (previos al auge reciente de billeteras digitales), sin pesos muestrales, no implican causalidad y las dummies de país no permiten generalizar a economías no entrenadas.
+> **Dos, limitaciones.** Incluso con país, el modelo **no detecta a un 32% de las personas sin cuenta**. Nuestras variables describen a la persona, pero no las barreras de la oferta: comisiones, distancia a una sucursal, informalidad o requisitos de documentos. Además, los datos son de **2017**, anteriores al auge de las billeteras digitales; los modelos se entrenaron sin pesos muestrales; los resultados **no son causales**, y el modelo no se puede aplicar a países que no estaban en el entrenamiento.
 >
-> **Tercero, alerta de equidad:** con errores sobre el 31%, este modelo sirve para diagnóstico poblacional, **nunca para decisiones individuales automatizadas**. Como ilustra el gráfico de la derecha, incluir el país mejora la *accuracy* en **15 de 20 economías** —hasta +14,3 puntos en Trinidad y Tobago—; sin embargo, al mantener un umbral fijo de **0,5**, en países muy bancarizados el modelo casi siempre predice “con cuenta” y la sensibilidad para detectar excluidos se desploma a **9,5% en Trinidad y Tobago** y **10,3% en Brasil**. Para usar este modelo en focalización real sería obligatorio **calibrar umbrales por país**. Muchas gracias, quedamos atentos a sus preguntas.»
+> **Tres, nuestro tercer hallazgo, sobre equidad: a quién podría perjudicar.** **Este gráfico** muestra cuánto cambia la accuracy en cada economía al agregar el país: mejora en **15 de 20**, hasta **14 puntos** en Trinidad y Tobago. Pero esa mejora esconde un problema. Con un umbral único de 0,5, en los países muy bancarizados el modelo predice «con cuenta» casi siempre, y solo detecta al **9,5%** de los excluidos en Trinidad y Tobago y al **10%** en Brasil. Justamente las personas que una política de inclusión quiere encontrar quedarían invisibles.
+>
+> Por eso, este modelo sirve para **diagnosticar brechas a nivel de población**, no para tomar decisiones automáticas sobre personas, y para usarlo habría que **ajustar el umbral en cada país**.
+>
+> Muchas gracias, quedamos atentos a sus preguntas.»
+
+---
+
+### Tarjeta de cifras por expositor (para estudiar)
+
+| Expositor A · Rodrigo (1, 2, 5, 6) | Expositor B · Isaías (3, 4, 7, 8) |
+|---|---|
+| 18.927 adultos · 20 economías · 50,1 % con cuenta | Educación 43,8 → 77,5 % (+34) · Ingreso 39 → 74 % (+35) |
+| ~155 mil encuestados · 17 LAC + CHL, URY, TTO | Celular +26,5 · Trabajo +16 · Sexo 6 · Edad: U invertida (39 → 62 → ~55 %) |
+| 121 filas = 0,64 % descartado | 80/20 → 15.141 / 3.786 · clase positiva = sin cuenta |
+| Haití 28 % → TTO 81 % | Baseline, logística L2, RF base, RF ajustado · 19 dummies (ref. ARG) |
+| Baseline 0,50 · RF base 0,645 · Logística 0,698 · RF ajustado 0,711 | Bootstrap 2.000 · permutación 30 · CV de 5 folds |
+| RF vs logística: +1,2 pp · edad en permutación 0,049 vs 0,033 | Quintil 5: OR 2,33 → 2,70 (+16 %) · celular −10 % · edad β −27 % |
+| Con país: 0,698 → 0,755 (+5,7 pp, 4,5×) · vs RF +4,4 pp · CV 0,752 | TTO 3,88 · NIC 0,35 → 11× · país 0,103 en permutación |
+| FN 712 → 601 (111 más) · sens. 62 → 68 % · espec. 66 → 69 % | Omite al 31,8 % · accuracy mejora en 15/20 (TTO +14,3) · sens. TTO 9,5 %, BRA 10,3 % |
+
+### ⚠️ Frases que NO decir
+- ❌ «Agregar el país sube el AUC **de 0,711 a 0,755**». 0,711 es el Random Forest; para la misma logística, el salto es **0,698 → 0,755**.
+- ❌ «La edad **se estabiliza**». Baja después de los 45: es una U invertida.
+- ❌ «Educación lidera» a secas en el RF: está empatada con edad (0,0495 vs 0,0489).
+- ❌ En la lámina 7, ojo con la **edad**: en el gráfico su OR **por año** casi no cambia (1,02 → 1,01). El −27 % es del **coeficiente β**. Si preguntan, aclárenlo así.
+- ❌ «Los OR **de país** tampoco cambian con `C=100`»: eso solo se probó para los individuales.
 
 ---
 
 ## Banco de Posibles Preguntas y Respuestas de Defensa
+
+> **Quién responde:** cada pregunta la responde quien expuso ese tema.
+> - **Rodrigo (A):** preguntas 5, 6, 7, 12.
+> - **Isaías (B):** preguntas 1, 2, 3, 4, 8, 9, 10, 11.
+> - Si el jurado pregunta a alguien en particular, responde esa persona: la comunicación se evalúa por separado.
+>
+> **Ojo con la figura ROC de la lámina 5:** su subtítulo dice «Clase positiva: con cuenta». El AUC es el mismo con cualquiera de las dos clases como positiva; la clase «sin cuenta» solo se usa para la sensibilidad.
 
 ### A. Preguntas sobre la Regresión Logística
 
@@ -155,15 +211,17 @@
   2. **Variables categóricas (`female`, `educ`, `inc_q`, `emp_in`, `mobileowner`):** aplicamos `OneHotEncoder` con **`drop=reference_values`** (categorías base explícitas: Hombre, Primaria o menos, Quintil 1, Fuera de fuerza laboral y Sin teléfono). Eliminar una referencia por variable evita colinealidad perfecta y permite interpretar cada $e^\beta$ como un **Odds Ratio (OR)** respecto de esa categoría base.
   3. **Estimador:** `LogisticRegression(C=1.0, penalty="l2", solver="lbfgs", max_iter=2000, tol=1e-8, class_weight=None, random_state=42)`. Verificamos convergencia sin `ConvergenceWarning` (convergió bien por debajo de `max_iter`).
 - **Extensión con país (Notebook 05):** Mantenemos exactamente la misma partición (`model_split_indices.csv`), el mismo preprocesamiento individual y los mismos hiperparámetros (`C=1.0`, `lbfgs`), y añadimos en el `ColumnTransformer` un bloque `OneHotEncoder` para `economycode` dejando **Argentina (`ARG`)** como referencia, lo que suma **19 variables indicadoras** (total: $1 + 9 + 19 = 29$ características transformadas).
-- **Verificación de regularización:** Como la logística en `scikit-learn` usa regularización L2 por defecto (`C=1.0`), repetimos el ajuste con **`C=100`** (casi sin penalización) y comprobamos que los Odds Ratios individuales y de país prácticamente no cambian (por ejemplo, Quintil 5 pasa de 2,702 a 2,720 y Teléfono de 2,166 a 2,167), confirmando que la penalización no distorsiona la interpretación.
+- **Verificación de regularización:** Como la logística en `scikit-learn` usa regularización L2 por defecto (`C=1.0`), repetimos el ajuste con **`C=100`** (casi sin penalización) y comprobamos que los **Odds Ratios de las variables individuales** prácticamente no cambian (por ejemplo, Quintil 5 pasa de 2,702 a 2,720 y Teléfono de 2,166 a 2,167), confirmando que la penalización no distorsiona su interpretación.
+  - *(Corrección: el notebook 05 solo compara los OR **individuales** con `C=100` (columna `or_con_pais_C100`). Los OR **de país** con `C=100` no se calcularon, así que no afirmar que «los de país tampoco cambian».)*
 
 #### 2. ¿Por qué eligieron Argentina como país de referencia? ¿Cambia el modelo si eligen otro país?
-- **Por qué Argentina:** Su tasa muestral de tenencia de cuenta (**52,7%**) es la más cercana al promedio regional (**50,1%**). Eso hace que los Odds Ratios sean muy intuitivos: economías con $\text{OR} > 1$ están sobre el centro regional y con $\text{OR} < 1$ por debajo.
-- **¿Cambia el modelo?:** En una regresión sin penalización, cambiar la referencia no altera en nada las predicciones, las probabilidades, el AUC ni las razones entre dos países cualesquiera (por ejemplo, Trinidad y Tobago frente a Nicaragua sigue siendo $3{,}88 / 0{,}35 = 11{,}1\times$); solo mueve el intercepto y reescala los coeficientes relativos. Con regularización L2 suave (`C=1`), el efecto del cambio de referencia es mínimo, y por eso mismo validamos la estabilidad con `C=100`.
+- **Por qué Argentina:** Su tasa muestral de tenencia de cuenta (**52,7%**) está muy cerca del promedio regional (**50,1%**). Además tiene una muestra amplia ($n_{train}=817$) y es la primera en orden alfabético de los códigos ISO. Eso hace que los Odds Ratios sean intuitivos: economías con $\text{OR} > 1$ están sobre ese nivel de referencia y con $\text{OR} < 1$, por debajo.
+  - *(Corrección: no decir que es «la más cercana». Ocupa el puesto 8 de 20 y su cercanía al promedio es uno de varios motivos.)*
+- **¿Cambia el modelo?:** En una regresión sin penalización, cambiar la referencia no altera en nada las predicciones, las probabilidades, el AUC ni las razones entre dos países cualesquiera (por ejemplo, Trinidad y Tobago frente a Nicaragua sigue siendo $3{,}88 / 0{,}35 = 11{,}1\times$); solo cambia el intercepto y los coeficientes pasan a medirse contra otro país. Con L2 (`C=1`) la penalización depende levemente de qué categoría se omite, así que podría haber diferencias mínimas. **No probamos otra referencia**, pero el chequeo con `C=100` (casi sin penalización) muestra que la regularización apenas afecta los coeficientes.
 
 #### 3. ¿Por qué no agregaron términos no lineales (como `age²`) o interacciones en la regresión logística si vieron que la edad no es lineal?
 - Queríamos establecer una **línea base interpretable y parsimoniosa** con exactamente las mismas seis entradas crudas que el Random Forest, precisamente para poder medir cuánto se ganaba al pasar a un modelo no lineal (RF) versus cuánto se ganaba al incorporar información estructural faltante (país).
-- Como extensión futura natural, incluir `age²` o tramos etarios (splines/bins) permitiría cerrar casi por completo la brecha de 1,2 pp frente al Random Forest conservando interpretabilidad.
+- Como extensión futura natural, incluir `age²` o tramos etarios (splines/bins) **podría reducir** la brecha de 1,2 pp frente al Random Forest, conservando la interpretabilidad. Es una hipótesis: **no lo probamos**, así que no afirmar que la cerraría por completo.
 
 ---
 
@@ -183,7 +241,10 @@
 
 #### 5. ¿Qué pasó si también le agregan el país al Random Forest? ¿Por qué no está en la tabla principal de la presentación?
 - La presentación y el informe se centraron en la extensión de la **regresión logística con país** porque permite descomponer con transparencia el desplazamiento de coeficientes ($\beta$ y OR) y los efectos fijos por economía.
-- Sin embargo, **sí ejecutamos un análisis de sensibilidad comparativo** (registrado en `outputs/metrics/sensitivity_country_model_comparison.csv`) entrenando **Random Forest + país** sobre la misma partición: obtuvo **ROC-AUC = 0,7469** y **Accuracy = 67,99%**, quedando **por debajo de la Regresión Logística + país** (**ROC-AUC = 0,7547**, **Accuracy = 68,59%–68,62%**).
+- Sin embargo, **sí ejecutamos un análisis de sensibilidad exploratorio** (registrado en `outputs/metrics/sensitivity_country_model_comparison.csv`) entrenando **Random Forest + país** sobre la misma partición: obtuvo **ROC-AUC = 0,747** y **Accuracy = 68,0%**, quedando **por debajo de la Regresión Logística + país** (**ROC-AUC = 0,755**, **Accuracy = 68,6%**).
+- ⚠️ *(Dos riesgos si el jurado pregunta por esto:)*
+  - **Ningún notebook del repositorio genera ese CSV.** Si piden ver el código, no hay de dónde mostrarlo. Lo ideal es agregar una celda al notebook 04 o 05 que lo reproduzca; si no alcanza, presentarlo honestamente como «corrida exploratoria fuera de los notebooks».
+  - **En ese CSV, la logística con país tiene accuracy 0,6862 y especificidad 0,6907, mientras que el notebook 05 (y la presentación) dicen 0,6859 y 0,6902.** Son dos ejecuciones distintas. Citar siempre las del notebook 05 (**0,686**) y no dar el rango «68,59%–68,62%», que delata la inconsistencia.
 - **¿Por qué gana la logística cuando entra el país?** Porque el efecto nacional opera principalmente como un **desplazamiento aditivo del piso base** (en log-odds) más que como interacciones complejas de orden superior; además, en un Random Forest de profundidad limitada (`max_depth=8`), 19 dummies dispersas fragmentan los cortes de los árboles y pierden eficiencia frente a un modelo lineal en log-odds.
 
 ---
@@ -212,11 +273,11 @@
 
 #### 9. ¿Por qué usaron pesos muestrales (`wgt`) en el EDA, pero NO al entrenar ni evaluar los modelos?
 - En el **EDA** buscamos describir tasas **representativas de la población adulta regional**, por lo que combinamos el peso intrapaís `wgt` con la población adulta (15+, WDI) para que países más poblados (como Brasil o México) reflejen su peso demográfico real (por eso la tasa ponderada es 54,5% vs 50,1% muestral).
-- En **modelamiento y evaluación** decidimos no ponderar por población para comparar todos los algoritmos bajo un protocolo estándar donde cada encuestado —y aproximadamente cada país (~1.000 encuestados)— contribuye en igualdad de condiciones al ajuste y al cálculo de métricas. De haber ponderado por población total en entrenamiento, Brasil y México habrían dominado más del 50% de la función de pérdida, degradando el aprendizaje en economías pequeñas. Lo declaramos explícitamente como decisión metodológica y limitación.
+- En **modelamiento y evaluación** decidimos no ponderar por población para comparar todos los algoritmos bajo un protocolo estándar donde cada encuestado contribuye en igualdad de condiciones al ajuste y al cálculo de métricas. La mayoría de los países aporta ~1.000 encuestados; Trinidad y Tobago es la excepción, con ~500. De haber ponderado por población adulta, **Brasil (35%) y México (20%)** habrían concentrado **más del 55%** del peso total, degradando el aprendizaje en economías pequeñas. Lo declaramos explícitamente como decisión metodológica y limitación.
 
 #### 10. ¿Por qué en Trinidad y Tobago o Brasil la Accuracy sube, pero la sensibilidad para detectar personas sin cuenta cae a ~10%?
 - Es una consecuencia directa de usar un **umbral único de 0,5** cuando los países tienen tasas base muy distintas:
-  - En Trinidad y Tobago (~81% tiene cuenta) o Brasil (~72%), el coeficiente positivo del país empuja la probabilidad predicha $P(\text{cuenta}=1)$ por encima de 0,5 para la inmensa mayoría de los habitantes.
+  - En Trinidad y Tobago (~81% tiene cuenta) o Brasil (~71%), el coeficiente positivo del país empuja la probabilidad predicha $P(\text{cuenta}=1)$ por encima de 0,5 para la inmensa mayoría de los habitantes.
   - Al predecir «con cuenta» casi siempre, el modelo acierta a la gran mayoría que efectivamente tiene cuenta —haciendo subir la **accuracy** (+14,3 pp en Trinidad y Tobago)—, pero **falla en detectar a la minoría sin cuenta** (sensibilidad cae a **9,5%** en TTO y **10,3%** en Brasil).
 - **Solución:** El ordenamiento probabilístico del modelo (AUC) sí mejora; lo que falla es el punto de corte fijo `0,5`. En un despliegue real habría que **calibrar umbrales específicos por país** (por ejemplo, maximizando índice de Youden o fijando una sensibilidad mínima objetivo para excluidos).
 

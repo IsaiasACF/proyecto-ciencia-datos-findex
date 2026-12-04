@@ -211,6 +211,38 @@
       gap: 0.45rem;
     }
 
+    .source-note {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin: 0.35rem 0 0;
+      line-height: 1.35;
+    }
+    .objectives-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.5rem;
+      margin: 0.3rem 0 0.5rem;
+      font-size: 0.82rem;
+      color: var(--text);
+    }
+    .objectives-row span {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 0.35rem 0.55rem;
+    }
+    .refs-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 0.7rem;
+      font-size: 0.92rem;
+    }
+    .refs-list li {
+      padding-left: 1.6rem;
+      text-indent: -1.6rem;
+    }
     .callout {
       padding: 0.8rem 1rem;
       border-radius: var(--radius-md);
@@ -724,7 +756,8 @@
           <div class="hero-kicker">UTFSM · INF-396 Introducción a la Ciencia de Datos · Proyecto Final</div>
           <h1 class="hero-title">Brechas de Inclusión Financiera en América Latina y el Caribe</h1>
           <p class="hero-sub">
-            Predicción e interpretación de la tenencia de cuentas en instituciones financieras formales mediante Regresión Logística y Random Forest sobre <strong>Global Findex 2017</strong>, evaluando el impacto estructural de incorporar el país.
+            Tener una cuenta formal permite ahorrar, recibir pagos y acceder a crédito, pero en la región <strong>casi la mitad de los adultos no tiene una</strong> (Demirgüç-Kunt et al., 2018).<br>
+            <strong>Objetivo general:</strong> predecir y explicar quién tiene cuenta con atributos individuales, y medir cuánto aporta el país de residencia.
           </p>
           <div class="hero-meta">
             <span><strong>Grupo 10:</strong> Isaías Carte y Rodrigo Ramírez</span>
@@ -744,9 +777,9 @@
             <div class="kpi-sub">54,5% al ponderar por población</div>
           </div>
           <div class="kpi-card accent">
-            <div class="kpi-num">0,711 → 0,755</div>
-            <div class="kpi-label">Salto en ROC-AUC</div>
-            <div class="kpi-sub">Logística + país supera al mejor sin país</div>
+            <div class="kpi-num">0,698 → 0,755</div>
+            <div class="kpi-label">ROC-AUC al agregar el país</div>
+            <div class="kpi-sub">Logística sin → con país (mejor sin país: RF 0,711)</div>
           </div>
           <div class="kpi-card amber">
             <div class="kpi-num">11,1×</div>
@@ -756,7 +789,12 @@
         </div>
 
         <div class="diagram-box">
-          <div class="card-title">Flujo reproducible del proyecto</div>
+          <div class="card-title">Objetivos específicos y flujo del proyecto</div>
+          <div class="objectives-row">
+            <span><strong>OE1 · Etapas 1–2:</strong> depurar los datos y describir las brechas por grupo y país.</span>
+            <span><strong>OE2 · Etapas 3–4:</strong> comparar baseline, logística y Random Forest con 6 predictores.</span>
+            <span><strong>OE3 · Etapa 5:</strong> medir qué cambia al agregar el país a la logística.</span>
+          </div>
           <svg role="img" viewBox="0 0 980 98" aria-label="Flujo metodológico de cinco etapas: Global Findex 2017, Limpieza LAC, Partición 80/20, Modelos sin país y Extensión logística con país">
             <defs>
               <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
@@ -826,6 +864,7 @@
             <div class="callout warning">
               <strong>Brecha descriptiva extrema:</strong> entre países, la tenencia ponderada va de <strong>28,1% en Haití</strong> a <strong>80,8% en Trinidad y Tobago</strong> (52,8 pp de amplitud).
             </div>
+            <p class="source-note">Fuente de datos: Global Findex Database 2017, Banco Mundial (Demirgüç-Kunt et al., 2018). 154.923 adultos de 144 economías.</p>
           </div>
 
           <figure class="visual-frame">
@@ -880,7 +919,7 @@
           <div class="kpi-card">
             <div class="kpi-num">38,6% → 61,9%</div>
             <div class="kpi-label">Edad (no lineal)</div>
-            <div class="kpi-sub">Sube de 15–24 a 25–34 y luego estabiliza</div>
+            <div class="kpi-sub">Sube hasta 25–34 y luego baja a ~55% (U invertida)</div>
           </div>
           <div class="kpi-card">
             <div class="kpi-num">57,7% vs 51,5%</div>
@@ -888,6 +927,7 @@
             <div class="kpi-sub">Brecha marginal de 6,2 pp</div>
           </div>
         </div>
+        <p class="source-note">Porcentajes ponderados por peso muestral y población adulta. Fuente: Global Findex 2017 (Demirgüç-Kunt et al., 2018); elaboración propia.</p>
       </section>
 
       <!-- SLIDE 4: DISEÑO EXPERIMENTAL Y METODOLOGÍA -->
@@ -930,8 +970,9 @@
         </div>
 
         <div class="callout accent">
-          <strong>Control de reproducibilidad verificado:</strong> todos los modelos utilizan exactamente los mismos índices guardados en <code>model_split_indices.csv</code> y las pipelines persisten en <code>models/*.joblib</code>.
+          <strong>Entradas → salida:</strong> 6 atributos individuales (+ país en la extensión) → probabilidad de tener cuenta, clasificada con umbral 0,5. Todos los modelos usan los mismos índices de partición (<code>model_split_indices.csv</code>).
         </div>
+        <p class="source-note">Métodos: regresión logística (Hosmer et al., 2013); Random Forest e importancia por permutación (Breiman, 2001); <em>bootstrap</em> (Efron y Tibshirani, 1993); implementación en scikit-learn (Pedregosa et al., 2011).</p>
       </section>
 
       <!-- SLIDE 5: RESULTADOS SIN PAÍS (LOGÍSTICA VS RANDOM FOREST) -->
@@ -1184,7 +1225,7 @@
               <strong>Limitaciones clave:</strong>
               <ul class="clean-list" style="margin-top: 0.35rem;">
                 <li>Aun con país, omite al <strong>31,8% sin cuenta</strong> (barreras de oferta: costos, distancia, burocracia, informalidad).</li>
-                <li>Datos observacionales <strong>2017</strong> sin pesos muestrales; no implican causalidad ni generalizan a países no entrenados.</li>
+                <li>Datos observacionales <strong>2017</strong>; modelos entrenados sin pesos muestrales; no implican causalidad ni generalizan a países no entrenados.</li>
               </ul>
             </div>
 
@@ -1201,6 +1242,27 @@
             <figcaption>La exactitud mejora en 15 de 20 economías (hasta +14,3 pp en TTO y +13,8 pp en PRY), pero el umbral 0,5 requiere ajuste local.</figcaption>
           </figure>
         </div>
+      </section>
+
+      <!-- SLIDE 9: REFERENCIAS (respaldo) -->
+      <section class="slide" data-title="Referencias" aria-roledescription="diapositiva" aria-label="Diapositiva 9: Referencias">
+        <header class="slide-header">
+          <div>
+            <div class="eyebrow">Referencias</div>
+            <h2 class="slide-heading">Fuentes de datos y métodos (APA)</h2>
+          </div>
+          <span class="slide-tag">Ref.</span>
+        </header>
+        <div class="card">
+          <ul class="refs-list">
+            <li>Breiman, L. (2001). Random forests. <em>Machine Learning, 45</em>(1), 5–32. https://doi.org/10.1023/A:1010933404324</li>
+            <li>Demirgüç-Kunt, A., Klapper, L., Singer, D., Ansar, S., y Hess, J. (2018). <em>The Global Findex Database 2017: Measuring financial inclusion and the fintech revolution</em>. World Bank Group. https://doi.org/10.1596/978-1-4648-1259-0</li>
+            <li>Efron, B., y Tibshirani, R. J. (1993). <em>An introduction to the bootstrap</em>. Chapman &amp; Hall.</li>
+            <li>Hosmer, D. W., Jr., Lemeshow, S., y Sturdivant, R. X. (2013). <em>Applied logistic regression</em> (3.ª ed.). John Wiley &amp; Sons. https://doi.org/10.1002/9781118548387</li>
+            <li>Pedregosa, F., Varoquaux, G., Gramfort, A., Michel, V., Thirion, B., Grisel, O., … Duchesnay, É. (2011). Scikit-learn: Machine learning in Python. <em>Journal of Machine Learning Research, 12</em>, 2825–2830.</li>
+          </ul>
+        </div>
+        <p class="source-note">Todas las figuras y tablas son de elaboración propia a partir de los microdatos de Global Findex 2017.</p>
       </section>
 
     </main>
