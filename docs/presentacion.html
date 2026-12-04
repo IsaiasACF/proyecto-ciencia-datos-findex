@@ -6,15 +6,15 @@
   <title>Presentación (5 min) - Inclusión Financiera en LAC</title>
   <style>
     :root {
-      --bg: #0f172a;
-      --surface: #1e293b;
-      --surface-border: #334155;
-      --text: #f8fafc;
-      --text-muted: #94a3b8;
-      --primary: #38bdf8;
-      --accent: #34d399;
-      --warning: #fbbf24;
-      --danger: #f87171;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --primary: #0284c7;
+      --accent: #059669;
+      --warning: #d97706;
+      --danger: #dc2626;
     }
 
     * {
@@ -46,7 +46,7 @@
       background: var(--surface);
       border-radius: 14px;
       border: 1px solid var(--surface-border);
-      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 20px 45px -15px rgba(15, 23, 42, 0.12), 0 0 0 1px rgba(15, 23, 42, 0.05);
       display: flex;
       flex-direction: column;
       overflow: hidden;
@@ -87,18 +87,19 @@
     .slide-subtitle {
       font-size: 0.95rem;
       color: var(--primary);
-      font-weight: 500;
+      font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.05em;
     }
 
     .slide-badge {
       font-size: 0.85rem;
-      background: rgba(56, 189, 248, 0.15);
+      background: rgba(2, 132, 199, 0.1);
       color: var(--primary);
-      padding: 0.3rem 0.7rem;
+      padding: 0.35rem 0.8rem;
       border-radius: 9999px;
-      font-weight: 600;
+      font-weight: 700;
+      border: 1px solid rgba(2, 132, 199, 0.2);
     }
 
     /* Content Layouts */
@@ -124,10 +125,11 @@
 
     /* Text blocks & cards */
     .card {
-      background: rgba(15, 23, 42, 0.6);
+      background: #f8fafc;
       border: 1px solid var(--surface-border);
-      border-radius: 10px;
-      padding: 1.2rem;
+      border-radius: 12px;
+      padding: 1.3rem;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
     }
 
     .metric-grid {
@@ -138,10 +140,12 @@
     }
 
     .metric-box {
-      background: rgba(255, 255, 255, 0.03);
+      background: #ffffff;
+      border: 1px solid var(--surface-border);
       border-radius: 8px;
-      padding: 0.6rem 0.8rem;
-      border-left: 3px solid var(--primary);
+      padding: 0.65rem 0.85rem;
+      border-left: 3.5px solid var(--primary);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
     }
 
     .metric-box.accent {
@@ -163,19 +167,20 @@
       color: var(--text-muted);
       text-transform: uppercase;
       letter-spacing: 0.04em;
+      font-weight: 600;
     }
 
     ul.clean-list {
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 0.65rem;
+      gap: 0.75rem;
     }
 
     ul.clean-list li {
       font-size: 0.98rem;
       line-height: 1.45;
-      color: #cbd5e1;
+      color: #334155;
       display: flex;
       align-items: flex-start;
       gap: 0.6rem;
@@ -198,11 +203,12 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      background: rgba(15, 23, 42, 0.4);
-      border-radius: 10px;
+      background: #ffffff;
+      border-radius: 12px;
       border: 1px solid var(--surface-border);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
       overflow: hidden;
-      padding: 0.4rem;
+      padding: 0.5rem;
     }
 
     .img-container img {
@@ -221,26 +227,26 @@
     }
 
     table.data-table th {
-      background: rgba(56, 189, 248, 0.12);
-      color: var(--primary);
-      padding: 0.55rem 0.75rem;
-      font-weight: 600;
-      border-bottom: 1px solid var(--surface-border);
+      background: rgba(2, 132, 199, 0.08);
+      color: #0369a1;
+      padding: 0.6rem 0.8rem;
+      font-weight: 700;
+      border-bottom: 2px solid var(--surface-border);
     }
 
     table.data-table td {
-      padding: 0.5rem 0.75rem;
-      border-bottom: 1px solid rgba(51, 65, 85, 0.5);
-      color: #cbd5e1;
+      padding: 0.55rem 0.8rem;
+      border-bottom: 1px solid #f1f5f9;
+      color: #334155;
     }
 
     table.data-table tr.highlight {
-      background: rgba(52, 211, 153, 0.08);
+      background: rgba(5, 150, 105, 0.08);
       font-weight: 600;
     }
 
     table.data-table tr.highlight td {
-      color: var(--accent);
+      color: #047857;
     }
 
     /* Footer & Controls */
@@ -248,8 +254,8 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 0.75rem 2rem;
-      background: rgba(15, 23, 42, 0.8);
+      padding: 0.8rem 2rem;
+      background: #ffffff;
       border-top: 1px solid var(--surface-border);
       font-size: 0.85rem;
       color: var(--text-muted);
@@ -257,15 +263,15 @@
 
     .btn-group {
       display: flex;
-      gap: 0.5rem;
+      gap: 0.6rem;
     }
 
     button.nav-btn {
-      background: var(--surface);
+      background: #f8fafc;
       color: var(--text);
       border: 1px solid var(--surface-border);
-      padding: 0.35rem 0.9rem;
-      border-radius: 6px;
+      padding: 0.4rem 1rem;
+      border-radius: 8px;
       cursor: pointer;
       font-weight: 600;
       transition: all 0.15s;
@@ -273,13 +279,13 @@
 
     button.nav-btn:hover {
       background: var(--primary);
-      color: #0f172a;
+      color: #ffffff;
       border-color: var(--primary);
     }
 
     .hint {
       color: var(--text-muted);
-      font-size: 0.75rem;
+      font-size: 0.78rem;
     }
   </style>
 </head>
@@ -294,15 +300,15 @@
           <div class="slide-subtitle">Grupo 10 · Ciencia de Datos</div>
           <h1 class="slide-title">¿Qué predecimos y cuáles son las entradas?</h1>
         </div>
-        <div class="slide-badge">01 / 05 · 40 seg</div>
+        <div class="slide-badge">01 / 04</div>
       </div>
 
       <div class="slide-body grid-2">
         <div class="card">
           <ul class="clean-list">
-            <li><span class="bullet"></span> <div><strong>Variable Objetivo:</strong> <code>account_fin</code> (1 = Tiene cuenta formal [50,1%], 0 = No tiene cuenta [49,9%]).</div></li>
-            <li><span class="bullet"></span> <div><strong>Población Filtrada:</strong> 18.927 adultos en <strong>20 países de América Latina y el Caribe</strong> (Global Findex 2017).</div></li>
-            <li><span class="bullet"></span> <div><strong>6 Entradas del Algoritmo (Demanda y Tecnología):</strong>
+            <li><span class="bullet">•</span> <div><strong>Variable Objetivo:</strong> <code>account_fin</code> (1 = Tiene cuenta formal [50,1%], 0 = No tiene cuenta [49,9%]).</div></li>
+            <li><span class="bullet">•</span> <div><strong>Población Filtrada:</strong> 18.927 adultos en <strong>20 países de América Latina y el Caribe</strong> (Global Findex 2017).</div></li>
+            <li><span class="bullet">•</span> <div><strong>6 Entradas del Algoritmo (Demanda y Tecnología):</strong>
               <div class="metric-grid">
                 <div class="metric-box">
                   <div class="metric-val">15 - 99</div>
@@ -322,7 +328,7 @@
                 </div>
               </div>
             </div></li>
-            <li><span class="bullet"></span> <div><strong>Otras 2 Entradas:</strong> Sexo (Hombre / Mujer) y Participación Laboral (Activo / Inactivo).</div></li>
+            <li><span class="bullet">•</span> <div><strong>Otras 2 Entradas:</strong> Sexo (Hombre / Mujer) y Participación Laboral (Activo / Inactivo).</div></li>
           </ul>
         </div>
 
@@ -339,24 +345,24 @@
           <div class="slide-subtitle">Metodología de Evaluación</div>
           <h1 class="slide-title">Diseño Experimental y Modelos Entrenados</h1>
         </div>
-        <div class="slide-badge">02 / 05 · 30 seg</div>
+        <div class="slide-badge">02 / 04</div>
       </div>
 
       <div class="slide-body grid-2">
         <div class="card">
           <ul class="clean-list">
-            <li><span class="bullet"></span> <div><strong>Partición Estratificada 80 / 20:</strong>
+            <li><span class="bullet">•</span> <div><strong>Partición Estratificada 80 / 20:</strong>
               <br>• Entrenamiento: <strong>15.141</strong> observaciones.
               <br>• Prueba Holdout: <strong>3.786</strong> observaciones.
             </div></li>
-            <li><span class="bullet"></span> <div><strong>Validación Cruzada:</strong> 5 folds estratificados exclusivamente en entrenamiento para no tocar el test.</div></li>
-            <li><span class="bullet"></span> <div><strong>Modelos Evaluados en el mismo Test:</strong>
+            <li><span class="bullet">•</span> <div><strong>Validación Cruzada:</strong> 5 folds estratificados exclusivamente en entrenamiento para no tocar el test.</div></li>
+            <li><span class="bullet">•</span> <div><strong>Modelos Evaluados en el mismo Test:</strong>
               <br>1. <strong>Baseline Mayoritario:</strong> Predecir siempre clase 1 (Accuracy = 50,13%).
               <br>2. <strong>Regresión Logística L2:</strong> Modelo lineal interpretable.
               <br>3. <strong>Random Forest:</strong> Base y ajustado (300 árboles, profundidad 8).
               <br>4. <strong>Modelos con País:</strong> Sensibilidad con 19 dummies de contexto nacional.
             </div></li>
-            <li><span class="bullet"></span> <div><strong>Métrica Clave:</strong> Detección de no bancarizados (Sensibilidad en clase 0).</div></li>
+            <li><span class="bullet">•</span> <div><strong>Métrica Clave:</strong> Detección de no bancarizados (Sensibilidad en clase 0).</div></li>
           </ul>
         </div>
 
@@ -373,7 +379,7 @@
           <div class="slide-subtitle">Resultados: Regresión Logística</div>
           <h1 class="slide-title">¿Qué características permiten predecir? (Odds Ratios)</h1>
         </div>
-        <div class="slide-badge">03 / 05 · 90 seg</div>
+        <div class="slide-badge">03 / 04</div>
       </div>
 
       <div class="slide-body grid-2-rev">
@@ -439,7 +445,7 @@
           <div class="slide-subtitle">Comparación de Modelos & Sensibilidad</div>
           <h1 class="slide-title">¿Qué modelo es mejor y cuánto pesa el país?</h1>
         </div>
-        <div class="slide-badge">04 / 05 · 90 seg</div>
+        <div class="slide-badge">04 / 04</div>
       </div>
 
       <div class="slide-body grid-2">
@@ -472,7 +478,7 @@
                 <td><strong>0,711</strong></td>
                 <td><strong>65,10%</strong></td>
               </tr>
-              <tr class="highlight" style="background: rgba(56, 189, 248, 0.15);">
+              <tr class="highlight" style="background: rgba(2, 132, 199, 0.12); color: #0369a1;">
                 <td><strong>Logística + País</strong></td>
                 <td><strong>68,62%</strong></td>
                 <td><strong>0,755</strong></td>
@@ -488,9 +494,9 @@
           </table>
 
           <ul class="clean-list" style="margin-top: 0.85rem; font-size: 0.88rem;">
-            <li><span class="bullet"></span> <div><strong>Duelo Base:</strong> Random Forest ajustado supera a Logística (+1,16 pp en Acc, +0,012 en AUC).</div></li>
-            <li><span class="bullet"></span> <div><strong>Impacto del País:</strong> Agregar país eleva el AUC en <strong>+5,67 pp</strong> (a 0,755) y la detección al 68,2%.</div></li>
-            <li><span class="bullet"></span> <div>El efecto país opera como un salto fijo aditivo, favoreciendo a la Logística.</div></li>
+            <li><span class="bullet">•</span> <div><strong>Duelo Base:</strong> Random Forest ajustado supera a Logística (+1,16 pp en Acc, +0,012 en AUC).</div></li>
+            <li><span class="bullet">•</span> <div><strong>Impacto del País:</strong> Agregar país eleva el AUC en <strong>+5,67 pp</strong> (a 0,755) y la detección al 68,2%.</div></li>
+            <li><span class="bullet">•</span> <div>El efecto país opera como un salto fijo aditivo, favoreciendo a la Logística.</div></li>
           </ul>
         </div>
 
@@ -500,40 +506,14 @@
       </div>
     </div>
 
-    <!-- SLIDE 5 -->
-    <div class="slide" id="slide-5">
-      <div class="slide-header">
-        <div>
-          <div class="slide-subtitle">Conclusiones e Interpretabilidad</div>
-          <h1 class="slide-title">Trade-off y Factores Determinantes</h1>
-        </div>
-        <div class="slide-badge">05 / 05 · 40 seg</div>
-      </div>
-
-      <div class="slide-body grid-2-rev">
-        <div class="img-container">
-          <img src="../outputs/figures/interpretability_comparison.png" alt="Comparación de Interpretabilidad">
-        </div>
-
-        <div class="card">
-          <ul class="clean-list">
-            <li><span class="bullet">1️</span> <div><strong>Consistencia Absoluta:</strong> Ambos modelos identifican a <strong>Educación, Celular, Ingresos y Edad</strong> como responsables de más del <strong>92%</strong> de la predicción.</div></li>
-            <li><span class="bullet">2️</span> <div><strong>Trade-off Rendimiento vs. Interpretabilidad:</strong> Aunque Random Forest ofrece una ligera ventaja métrica inicial, la <strong>Regresión Logística es superior para política pública</strong> al entregar Odds Ratios directos y transparentes.</div></li>
-            <li><span class="bullet">3️</span> <div><strong>Contexto Nacional:</strong> El país de residencia fija un piso estructural que no puede omitirse.</div></li>
-            <li><span class="bullet"></span> <div><strong>Limitación:</strong> El ~32% de personas sin cuenta no detectadas evidencia <strong>barreras de oferta</strong> (costos bancarios, distancia física, burocracia).</div></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-
     <!-- CONTROLS -->
     <div class="controls">
       <div>
-        <span class="hint">Navega con flechas [←] [→] o haz clic en los botones | [F] Pantalla Completa</span>
+        <span class="hint"></span>
       </div>
       <div class="btn-group">
         <button class="nav-btn" id="prev-btn">◀ Anterior</button>
-        <span id="slide-indicator" style="align-self: center; font-weight: 700; color: var(--primary); min-width: 60px; text-align: center;">1 / 5</span>
+        <span id="slide-indicator" style="align-self: center; font-weight: 700; color: var(--primary); min-width: 60px; text-align: center;">1 / 4</span>
         <button class="nav-btn" id="next-btn">Siguiente ▶</button>
       </div>
     </div>
@@ -542,7 +522,7 @@
 
   <script>
     let currentSlide = 1;
-    const totalSlides = 5;
+    const totalSlides = 4;
 
     function showSlide(index) {
       if (index < 1) index = 1;

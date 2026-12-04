@@ -77,20 +77,5 @@
 
 * **Gráfico a la derecha:** [`outputs/figures/roc_curves_with_country.png`](file:///outputs/figures/roc_curves_with_country.png) *(Curvas ROC superpuestas mostrando el salto del área bajo la curva de 0,71 a 0,75)*.
 
-### 🎙️ Guión de Exposición (Persona 2):
-> *"Al comparar modelos sobre los predictores individuales, Random Forest ajustado supera a la regresión logística base por 1,16 puntos en accuracy y alcanza un ROC-AUC de 0,711 frente a 0,698. Sin embargo, atendiendo la observación de la profesora sobre el peso del contexto nacional, realizamos un análisis de sensibilidad incorporando el país. El resultado es categórico: el ROC-AUC salta a 0,755 y la detección de personas no bancarizadas sube al 68,2%. Con país incluido, la regresión logística supera al Random Forest, demostrando que el efecto nacional opera como un desplazamiento aditivo fijo entre economías."*
-
----
-
-## Slide 5: Interpretabilidad Comparada y Conclusiones (40 segundos)
-
-### 📌 Contenido Visual en la Diapositiva:
-* **Gráfico:** [`outputs/figures/interpretability_comparison.png`](file:///outputs/figures/interpretability_comparison.png) *(Odds Ratios a la izquierda vs. Importancia de Variables en Random Forest a la derecha)*.
-* **Puntos de Conclusión Clave:**
-  1. **Determinantes Principales:** Educación formal, adopción tecnológica móvil e ingresos explican el 92% de las decisiones en árboles y las mayores magnitudes de odds.
-  2. **Trade-off:** Aunque Random Forest ajustado captura relaciones no lineales, la Regresión Logística es la herramienta óptima para política pública por su transparencia directa.
-  3. **Sensibilidad Nacional:** El país de residencia introduce brechas estructurales de bancarización tan o más fuertes que el ingreso individual.
-  4. **Limitación:** ~32% de personas sin cuenta no son detectadas por variables de demanda, lo que evidencia barreras de oferta no medidas (costos bancarios, distancia física, burocracia).
-
-### 🎙️ Guión de Exposición (Persona 2):
-> *"Como muestra la comparación de interpretabilidad, Random Forest y Regresión Logística coinciden plenamente: educación, celular, ingresos y edad concentran más del 92% de la importancia predictiva, con el género en último lugar. Concluimos que si bien los algoritmos de ensamble ofrecen una ligera ventaja algorítmica, la regresión logística proporciona la explicabilidad requerida para focalizar políticas públicas. La inclusión financiera en América Latina requiere no solo elevar ingresos, sino democratizar la educación y la conectividad móvil, reconociendo que las brechas institucionales entre países fijan el piso estructural de acceso."*
+### 🎙️ Guión de Exposición y Cierre (Persona 2):
+> *"Al comparar modelos sobre los predictores individuales, Random Forest ajustado supera a la regresión logística base por 1,16 puntos en accuracy y alcanza un ROC-AUC de 0,711 frente a 0,698. Sin embargo, atendiendo la observación de la profesora sobre el peso del contexto nacional, realizamos un análisis de sensibilidad incorporando el país. El resultado es categórico: el ROC-AUC salta a 0,755 y la detección de personas no bancarizadas sube al 68,2%. Con país incluido, la regresión logística supera al Random Forest, demostrando que el efecto nacional opera como un desplazamiento aditivo fijo entre economías. Concluimos que si bien los algoritmos no lineales aportan valor, la regresión logística ofrece la transparencia requerida para políticas públicas: educación superior, conectividad móvil e ingresos son determinantes, pero el entorno institucional del país fija el piso estructural de inclusión."*
