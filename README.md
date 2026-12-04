@@ -5,7 +5,7 @@ Proyecto de Ciencia de Datos — Grupo 10
 ## Integrantes
 
 - Isaias Carte — Rol: 202273606-2
-- Rodrigo Ramirez — Rol: [AGREGAR ROL]
+- Rodrigo Ramirez — Rol: 202273526-0
 
 ## Propósito
 
