@@ -1,0 +1,202 @@
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla]{babel}
+\usepackage[left=1.9cm, right=1.9cm, top=1.75cm, bottom=1.75cm, headheight=14pt]{geometry}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{setspace}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage{parskip}
+
+% Permitir texto junto a figuras y tablas sin crear páginas solo de flotantes
+\renewcommand{\topfraction}{0.85}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.10}
+\renewcommand{\floatpagefraction}{0.82}
+
+% Paleta sobria y espaciado estándar para lectura fluida
+\definecolor{accent}{HTML}{1F4E79}
+\definecolor{muted}{HTML}{4A5568}
+
+\setstretch{1.03}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{0pt}
+
+\titlespacing*{\section}{0pt}{7.5pt plus 1.5pt minus 1pt}{2.5pt plus 0.5pt minus 0.5pt}
+\titleformat{\section}{\large\bfseries\color{accent}}{\thesection.}{0.5em}{}[\vspace{1pt}\titlerule]
+
+\titlespacing*{\subsection}{0pt}{5pt plus 1pt minus 1pt}{1.5pt plus 0.5pt minus 0.5pt}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection.}{0.45em}{}
+
+\captionsetup{font=small, labelfont=bf, skip=3pt}
+\captionsetup[sub]{font=footnotesize, labelfont=bf, skip=2pt}
+\setlist[itemize]{leftmargin=1.4em, itemsep=1.5pt, topsep=1.5pt, parsep=0pt}
+\setlength{\textfloatsep}{6pt plus 1.5pt minus 1.5pt}
+\setlength{\intextsep}{6pt plus 1.5pt minus 1.5pt}
+
+% Encabezado y pie de página estándar
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{muted}INF-396 Introducción a la Ciencia de Datos}
+\fancyhead[R]{\footnotesize\color{muted}Grupo 10 · Inclusión financiera en LAC}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancyfoot[C]{\footnotesize\thepage}
+\fancypagestyle{plain}{
+    \fancyhf{}
+    \renewcommand{\headrulewidth}{0pt}
+    \fancyfoot[C]{\footnotesize\thepage}
+}
+
+\begin{document}
+\thispagestyle{plain}
+
+% Portada compacta estándar de informe técnico
+\begin{center}
+    {\footnotesize\textsc{Universidad Técnica Federico Santa María \textperiodcentered\ INF-396 Introducción a la Ciencia de Datos}}\\[4pt]
+    {\Large\bfseries Brechas de inclusión financiera en América Latina y el Caribe}\\[4pt]
+    {\small\textbf{Grupo 10:} Isaías Carte y Rodrigo Ramírez \qquad|\qquad \textbf{Fecha:} 4 de diciembre de 2026}
+\end{center}
+\vspace{1pt}
+\noindent\color{accent}\rule{\linewidth}{0.8pt}\color{black}
+\vspace{2pt}
+
+% Resumen en formato estándar de artículo técnico
+\begin{quote}
+\small
+\textbf{Resumen.} La inclusión financiera formal sigue siendo desigual en América Latina y el Caribe. A partir de los microdatos de \textit{Global Findex 2017} para 18.927 adultos de 20 economías de la región, se comparan cuatro modelos base con seis predictores sociodemográficos (baseline mayoritario, regresión logística y Random Forest base y ajustado) junto con una extensión logística que incorpora el país. Con solo atributos individuales, el Random Forest ajustado lidera en prueba (accuracy 0,653; ROC-AUC 0,711), levemente por sobre la regresión logística (0,642; 0,698). Al añadir el país, la regresión logística eleva el ROC-AUC a 0,755 ($+5{,}7$ puntos), la accuracy a 0,686 ($+4{,}4$ puntos) y la detección de personas sin cuenta a 0,682 ($+5{,}9$ puntos), fortaleciendo el gradiente del ingreso ($+16{,}0\%$ en el quintil~5) y atenuando el efecto atribuido a teléfono móvil y edad.
+\end{quote}
+
+\section{Contexto}
+El acceso a una cuenta en una institución financiera formal permite ahorrar de forma segura, recibir pagos digitales, acceder a crédito y reducir la vulnerabilidad económica ante imprevistos (Demirgüç-Kunt et al., 2018). En América Latina y el Caribe persisten brechas marcadas: según los datos ponderados de \textit{Global Findex 2017}, el 54,5\% de los adultos de las 20 economías estudiadas posee cuenta, pero la cobertura varía entre 28,1\% en Haití y 80,8\% en Trinidad y Tobago. Cuantificar cuánto explican los atributos individuales frente al contexto nacional permite orientar políticas de inclusión financiera reconociendo los límites de los modelos basados solo en variables de demanda.
+
+\section{Objetivos}
+\textbf{Objetivo general.} Predecir y explicar la tenencia de cuentas en instituciones financieras entre adultos de América Latina y el Caribe mediante modelos supervisados, evaluando el peso de los factores sociodemográficos y del país de residencia.
+
+\textbf{Objetivos específicos:}
+\begin{itemize}
+    \item Depurar y explorar los microdatos de \textit{Global Findex 2017} para 20 economías de la región, caracterizando brechas descriptivas por grupo sociodemográfico y por país.
+    \item Entrenar y comparar bajo una partición estratificada común (80/20) un baseline mayoritario, una regresión logística y dos variantes de Random Forest (base y ajustado) con seis predictores individuales.
+    \item Extender la regresión logística incorporando el país para medir su impacto en capacidad predictiva, validación cruzada, desplazamiento de coeficientes individuales y desempeño por economía.
+\end{itemize}
+
+\section{Datos}
+Se emplean los microdatos de la \textit{Global Findex Database 2017} del Banco Mundial (Demirgüç-Kunt et al., 2018), encuesta aplicada a 154.923 adultos de 144 economías. Para evitar que diferencias globales dominen el análisis, se acota la muestra a 20 economías de América Latina y el Caribe (19.048 personas). Las respuestas «no sabe» y «no responde» en educación y tenencia de teléfono se recodificaron como faltantes; al descartar casos incompletos (121 personas, 0,64\%), la base final reúne \textbf{18.927 adultos}.
+
+La variable respuesta es \texttt{account\_fin} (1 si posee cuenta en una institución financiera formal; 0 en caso contrario), con un 50,1\% de casos positivos en la muestra (54,5\% ponderado). Los seis predictores individuales son: edad en años (15--99), sexo, nivel educativo (primaria o menos, secundaria, terciaria o más), quintil de ingreso dentro del país, participación en la fuerza laboral y tenencia de teléfono móvil.
+
+\section{Metodología}
+Todos los modelos base reciben los seis predictores individuales y estiman la probabilidad de tenencia de cuenta, clasificando como «con cuenta» cuando supera 0,5. Se evalúan cuatro especificaciones en \textit{scikit-learn} (Pedregosa et al., 2011):
+\begin{itemize}
+    \item \textbf{Baseline mayoritario:} predice siempre la clase más frecuente del entrenamiento como referencia mínima.
+    \item \textbf{Regresión logística} (Hosmer et al., 2013): regularización L2 ($C = 1$), edad centrada en la media de entrenamiento y categorías codificadas respecto a una referencia para interpretar cada coeficiente como \textit{odds ratio} (OR).
+    \item \textbf{Random Forest} (Breiman, 2001): versión base con parámetros por defecto y versión ajustada mediante búsqueda aleatoria de 16 configuraciones con validación cruzada estratificada de 5 grupos en entrenamiento (criterio ROC-AUC), resultando en 300 árboles, profundidad máxima 8, mínimo 15 observaciones por hoja y mitad de variables por división.
+\end{itemize}
+
+La base se dividió estratificadamente en entrenamiento (15.141 personas, 80\%) y prueba (3.786 personas, 20\%). En prueba se reportan \textit{accuracy}, ROC-AUC, F1 macro, y sensibilidad y especificidad tomando «sin cuenta» como clase positiva, priorizando detectar a la población excluida. Las diferencias entre modelos se contrastaron con \textit{bootstrap} pareado (2.000 remuestreos) y la relevancia de variables mediante importancia por permutación (caída de ROC-AUC, 30 repeticiones). Como análisis de sensibilidad, se entrenó una \textbf{regresión logística con país} que agrega 19 indicadores de economía (referencia: Argentina, tasa muestral de 52,7\%, cercana al promedio regional), manteniendo partición, preprocesamiento individual y $C = 1$, verificando estabilidad en 5-\textit{fold} CV y sensibilidad con $C = 100$.
+
+\section{Resultados}
+
+\subsection{Brechas individuales y desempeño de los modelos sin país}
+Tanto el análisis descriptivo como la regresión logística confirman que la inclusión financiera crece con la educación, el ingreso y la conectividad móvil. Tiene cuenta el 39\% con educación primaria o menos frente al 78\% con educación terciaria; por ingreso, sube de 34\% en el quintil~1 a 67\% en el quintil~5; y entre quienes poseen móvil alcanza 55\% frente a 31\% sin teléfono. Al controlar simultáneamente las demás variables, la educación terciaria multiplica por 4,24 las \textit{odds} de tener cuenta, tener teléfono por 2,40 y pertenecer al quintil~5 por 2,33; ser mujer las reduce levemente ($\text{OR} = 0{,}94$).
+
+\begin{table}[ht!]
+\centering
+\caption{Métricas de los modelos en el conjunto de prueba ($n = 3.786$). Sensibilidad y especificidad toman «sin cuenta» como clase positiva.}
+\label{tab:metricas}
+\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{lccccc}
+\toprule
+Modelo & Accuracy & ROC-AUC & F1 macro & Sensibilidad & Especificidad \\
+\midrule
+Baseline mayoritario & 0,501 & 0,500 & 0,334 & 0,000 & 1,000 \\
+Regresión logística (sin país) & 0,642 & 0,698 & 0,641 & 0,623 & 0,660 \\
+Random Forest base (sin país) & 0,606 & 0,645 & 0,606 & 0,575 & 0,638 \\
+Random Forest ajustado (sin país) & 0,653 & 0,711 & 0,653 & 0,651 & 0,655 \\
+Regresión logística con país\textsuperscript{*} & \textbf{0,686} & \textbf{0,755} & \textbf{0,686} & \textbf{0,682} & \textbf{0,690} \\
+\bottomrule
+\end{tabular}
+
+\vspace{2pt}
+{\footnotesize \textsuperscript{*}Extensión que añade 19 indicadores de economía (referencia: Argentina) sobre la misma partición y especificación.}
+\end{table}
+
+Como resume la Tabla~\ref{tab:metricas}, los modelos sin país superan al baseline (50,1\% de acierto y nula detección de excluidos), pero con capacidad moderada. El Random Forest base cae por debajo de la logística por sobreajuste al no limitar la profundidad de sus árboles. El Random Forest ajustado corrige ese sobreajuste y supera levemente a la logística sin país en 1,2 puntos de ROC-AUC (IC 95\% \textit{bootstrap}: 0,5 a 2,0 puntos) y 1,2 puntos de \textit{accuracy} (0,1 a 2,3 puntos), aunque sus curvas ROC prácticamente se superponen (Figura~\ref{fig:roc}).
+
+\subsection{Importancia de variables en los modelos sin país}
+Según la importancia por permutación (Figura~\ref{fig:perm}), educación, edad, teléfono móvil e ingreso concentran la mayor parte de la capacidad discriminativa en ambos modelos; la participación laboral aporta menos y el sexo casi nada. La edad pesa más en el Random Forest debido a su relación no lineal con la bancarización (sube de 38\% entre 15--24 años a 55\% entre 25--34 y luego desciende levemente), patrón que la logística lineal no captura.
+
+\begin{figure}[t!]
+\centering
+\begin{subfigure}[t]{0.40\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{figura1_roc.png}
+    \caption{Curvas ROC de los modelos base en prueba.}
+    \label{fig:roc}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.46\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{figura2_permutacion.png}
+    \caption{Importancia por permutación de cada variable.}
+    \label{fig:perm}
+\end{subfigure}
+\caption{Comparación de discriminación (a) e importancia por permutación (b) de los modelos sin país en el conjunto de prueba ($n = 3.786$).}
+\label{fig:comparacion}
+\end{figure}
+
+\subsection{Impacto de incorporar el país en métricas y coeficientes}
+Añadir el país a la regresión logística produce una mejora sustancial y consistente (Tabla~\ref{tab:metricas}): el ROC-AUC sube en 5,7 puntos respecto a la logística sin país (0,698 a 0,755; IC 95\%: 4,6 a 6,8), la \textit{accuracy} en 4,4 puntos (0,642 a 0,686; IC 95\%: 3,0 a 5,8) y la sensibilidad sin cuenta en 5,9 puntos (0,623 a 0,682; reduce los casos sin cuenta omitidos de 712 a 601). Además, supera al Random Forest ajustado sin país en 4,4 puntos de ROC-AUC (IC 95\%: 3,1 a 5,8), sin sobreajuste en 5-\textit{fold} CV (ROC-AUC $0{,}752 \pm 0{,}005$; \textit{accuracy} $0{,}683 \pm 0{,}004$). Por permutación, el país pasa a dominar ampliamente ($\Delta\text{ROC-AUC} = 0{,}103$, casi el triple que educación, 0,037, e ingreso, 0,032), con brechas ajustadas de hasta 11,1 veces entre economías extremas (Trinidad y Tobago, $\text{OR} = 3{,}88$, frente a Nicaragua, $\text{OR} = 0{,}35$, respecto de Argentina).
+
+\begin{table}[ht!]
+\centering
+\caption{Cambio en coeficientes ($\beta$) y \textit{odds ratios} (OR) sociodemográficos de la regresión logística al incorporar el país.}
+\label{tab:coeficientes}
+\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{lrrrrr}
+\toprule
+Predictor (frente a referencia) & $\beta$ sin país & $\beta$ con país & OR sin país & OR con país & Cambio en OR \\
+\midrule
+Terciaria o más (vs. Primaria) & $+1{,}444$ & $+1{,}461$ & 4,24 & 4,31 & $+1{,}7\%$ \\
+Quintil 5 (vs. Quintil 1) & $+0{,}846$ & $+0{,}994$ & 2,33 & 2,70 & $+16{,}0\%$ \\
+Tiene teléfono (vs. Sin teléfono) & $+0{,}877$ & $+0{,}773$ & 2,40 & 2,17 & $-9{,}9\%$ \\
+Secundaria (vs. Primaria) & $+0{,}590$ & $+0{,}520$ & 1,80 & 1,68 & $-6{,}8\%$ \\
+En fuerza laboral (vs. Fuera) & $+0{,}443$ & $+0{,}518$ & 1,56 & 1,68 & $+7{,}8\%$ \\
+Edad: $+1$ año adicional & $+0{,}019$ & $+0{,}014$ & 1,019 & 1,014 & $-0{,}5\%$ ($-27{,}4\%$ en $\beta$) \\
+Mujer (vs. Hombre) & $-0{,}059$ & $-0{,}073$ & 0,94 & 0,93 & $-1{,}4\%$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Como muestra la Tabla~\ref{tab:coeficientes} (cuyos resultados permanecen estables con $C = 100$), ningún coeficiente cambia de signo al controlar por país, pero el efecto del quintil~5 aumenta un 16,0\% (OR de 2,33 a 2,70, superando a teléfono móvil) y el de participación laboral un 7,8\%, porque los quintiles de ingreso son relativos dentro de cada economía y antes quedaban atenuados por la varianza nacional. En cambio, teléfono móvil ($-9{,}9\%$), educación secundaria ($-6{,}8\%$) y edad ($-27{,}4\%$ en $\beta$) se atenúan porque sin país absorbían diferencias composicionales entre economías. Así, cuando solo hay atributos individuales el \textbf{Random Forest ajustado} logra la mejor predicción; dentro de las 20 economías estudiadas, la \textbf{regresión logística con país} domina en discriminación y separa con transparencia el piso nacional de las brechas individuales.
+
+\section{Discusión y limitaciones}
+\textbf{Utilidad del modelo.} Los modelos permiten diagnosticar perfiles poblacionales con mayor riesgo de exclusión (baja escolaridad, menores ingresos, sin teléfono móvil, inactivos y jóvenes) y demuestran que cerrar la brecha exige combinar políticas individuales con reformas estructurales a escala nacional.
+
+\textbf{Limitaciones metodológicas.} Incluso con país, el modelo omite al 31,8\% de las personas sin cuenta en prueba (601 de 1.888; 37,7\% sin país), dado que los predictores miden factores de demanda y omiten barreras de oferta (costos bancarios, distancia a sucursales, requisitos documentales, informalidad y desconfianza). Además, la encuesta corresponde a 2017 (previa a la expansión reciente de billeteras digitales), las estimaciones no son causales, se entrenó sin pesos muestrales, se descartó un 0,64\% de casos incompletos (4,7\% en República Dominicana), la edad entra linealmente en la logística y las variables indicadoras de país impiden generalizar a economías no observadas sin reemplazarlas por indicadores macroeconómicos.
+
+\textbf{Riesgos de uso y equidad.} Con tasas de error superiores al 31\%, estos modelos no deben emplearse para decisiones individuales automatizadas (otorgar o denegar crédito o subsidios). Adicionalmente, aunque incluir el país eleva la \textit{accuracy} en 15 de 20 economías (hasta $+14{,}3$ puntos en Trinidad y Tobago y $+13{,}8$ en Paraguay), usar un umbral único de 0,5 desploma la sensibilidad para detectar personas sin cuenta por debajo del 30\% en economías altamente bancarizadas (9,5\% en Trinidad y Tobago; 10,3\% en Brasil), lo que invisibilizaría a la población excluida en dichos países si no se calibran umbrales por economía.
+
+\clearpage
+\section*{Referencias}
+\begin{description}[leftmargin=1.5em, itemindent=-1.5em, itemsep=4pt]
+    \item[] Breiman, L. (2001). Random forests. \textit{Machine Learning}, \textit{45}(1), 5--32. \url{https://doi.org/10.1023/A:1010933404324}
+    \item[] Demirgüç-Kunt, A., Klapper, L., Singer, D., Ansar, S., \& Hess, J. (2018). \textit{The Global Findex Database 2017: Measuring financial inclusion and the fintech revolution}. World Bank Group. \url{https://doi.org/10.1596/978-1-4648-1259-0}
+    \item[] Hosmer, D. W., Jr., Lemeshow, S., \& Sturdivant, R. X. (2013). \textit{Applied logistic regression} (3rd ed.). John Wiley \& Sons. \url{https://doi.org/10.1002/9781118548387}
+    \item[] Pedregosa, F., Varoquaux, G., Gramfort, A., Michel, V., Thirion, B., Grisel, O., Blondel, M., Prettenhofer, P., Weiss, R., Dubourg, V., Vanderplas, J., Passos, A., Cournapeau, D., Brucher, M., Perrot, M., \& Duchesnay, É. (2011). Scikit-learn: Machine learning in Python. \textit{Journal of Machine Learning Research}, \textit{12}(85), 2825--2830.
+\end{description}
+
+\end{document}

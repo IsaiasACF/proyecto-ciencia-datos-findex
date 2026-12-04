@@ -3,559 +3,1358 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Presentación (5 min) - Inclusión Financiera en LAC</title>
+  <title>Brechas de Inclusión Financiera en LAC · Grupo 10</title>
   <style>
     :root {
-      --bg: #f8fafc;
+      --bg: #eef2f7;
       --surface: #ffffff;
-      --surface-border: #e2e8f0;
+      --surface-alt: #f8fafc;
+      --border: #dbe3ee;
       --text: #0f172a;
-      --text-muted: #64748b;
-      --primary: #0284c7;
-      --accent: #059669;
-      --warning: #d97706;
-      --danger: #dc2626;
+      --text-muted: #475569;
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --primary-soft: rgba(29, 78, 216, 0.08);
+      --accent: #0f766e;
+      --accent-soft: rgba(15, 118, 110, 0.09);
+      --amber: #b45309;
+      --amber-soft: rgba(180, 83, 9, 0.1);
+      --danger: #b91c1c;
+      --danger-soft: rgba(185, 28, 28, 0.08);
+      --focus-ring: #0369a1;
+      --radius-lg: 16px;
+      --radius-md: 10px;
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: var(--bg);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: radial-gradient(circle at top left, #e0e7ff 0%, var(--bg) 45%, #e2e8f0 100%);
       color: var(--text);
+      min-block-size: 100dvh;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      min-height: 100vh;
-      overflow: hidden;
-      user-select: none;
+      padding: clamp(0.5rem, 1.5vw, 1.25rem);
+      line-height: 1.45;
     }
 
-    #presentation-container {
-      position: relative;
-      width: 95vw;
-      max-width: 1360px;
-      height: 85vh;
-      max-height: 765px;
-      aspect-ratio: 16 / 9;
+    .visually-hidden:where(:not(:focus-within, :active)) {
+      position: absolute !important;
+      clip-path: inset(50%) !important;
+      overflow: hidden !important;
+      width: 1px !important;
+      height: 1px !important;
+      margin: -1px !important;
+      padding: 0 !important;
+      border: 0 !important;
+      white-space: nowrap !important;
+    }
+
+    :where(a:any-link, button, [tabindex]):focus-visible {
+      outline: 3px solid var(--focus-ring);
+      outline-offset: 2px;
+    }
+
+    /* Deck Shell */
+    .deck-shell {
+      width: min(1380px, 100%);
+      min-block-size: min(790px, 94dvh);
       background: var(--surface);
-      border-radius: 14px;
-      border: 1px solid var(--surface-border);
-      box-shadow: 0 20px 45px -15px rgba(15, 23, 42, 0.12), 0 0 0 1px rgba(15, 23, 42, 0.05);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 24px 54px -18px rgba(15, 23, 42, 0.18), 0 0 0 1px rgba(15, 23, 42, 0.04);
       display: flex;
       flex-direction: column;
       overflow: hidden;
+      position: relative;
+    }
+
+    /* Top Progress Bar */
+    .progress-track {
+      height: 4px;
+      background: #e2e8f0;
+      width: 100%;
+      flex-shrink: 0;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary) 0%, var(--accent) 100%);
+      width: 12.5%;
+      transition: width 0.28s ease;
+    }
+
+    main.slides-viewport {
+      flex: 1;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      overflow: auto;
+      scrollbar-gutter: stable;
     }
 
     .slide {
-      position: absolute;
-      inset: 0;
-      padding: 2.2rem 3rem;
       display: none;
       flex-direction: column;
-      opacity: 0;
-      transition: opacity 0.25s ease-in-out;
+      gap: 1rem;
+      padding: clamp(1.25rem, 2.4vw, 2.1rem) clamp(1.4rem, 3vw, 2.6rem);
+      flex: 1;
+      animation: slideFade 0.24s ease-out;
     }
 
     .slide.active {
       display: flex;
-      opacity: 1;
     }
 
-    /* Header */
+    @keyframes slideFade {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .progress-fill { transition: none; }
+      .slide { animation: none; }
+    }
+
+    /* Slide Header */
     .slide-header {
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
       align-items: flex-end;
-      border-bottom: 2px solid var(--surface-border);
-      padding-bottom: 0.75rem;
-      margin-bottom: 1.25rem;
+      gap: 0.75rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 2px solid var(--border);
     }
 
-    .slide-title {
-      font-size: 1.7rem;
+    .eyebrow {
+      font-size: 0.78rem;
       font-weight: 700;
-      color: var(--text);
-      letter-spacing: -0.02em;
-    }
-
-    .slide-subtitle {
-      font-size: 0.95rem;
-      color: var(--primary);
-      font-weight: 600;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-
-    .slide-badge {
-      font-size: 0.85rem;
-      background: rgba(2, 132, 199, 0.1);
+      letter-spacing: 0.06em;
       color: var(--primary);
-      padding: 0.35rem 0.8rem;
-      border-radius: 9999px;
-      font-weight: 700;
-      border: 1px solid rgba(2, 132, 199, 0.2);
+      margin-bottom: 0.15rem;
     }
 
-    /* Content Layouts */
-    .slide-body {
+    .slide-heading {
+      font-size: clamp(1.25rem, 2.2vw, 1.75rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      line-height: 1.18;
+    }
+
+    .slide-tag {
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.32rem 0.75rem;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      border: 1px solid rgba(29, 78, 216, 0.2);
+      white-space: nowrap;
+    }
+
+    /* Grids */
+    .slide-grid {
       flex: 1;
       display: grid;
-      gap: 1.75rem;
-      align-items: center;
-      overflow: hidden;
+      gap: 1.25rem;
+      align-items: stretch;
     }
 
-    .grid-2 {
-      grid-template-columns: 1.15fr 1fr;
+    .cols-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .grid-2-rev {
-      grid-template-columns: 1fr 1.15fr;
+    .cols-wide-left {
+      grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
     }
 
-    .full-width {
-      grid-template-columns: 1fr;
+    .cols-wide-right {
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.15fr);
     }
 
-    /* Text blocks & cards */
+    .cols-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    @media (max-width: 920px) {
+      .cols-2, .cols-wide-left, .cols-wide-right, .cols-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Cards & Callouts */
     .card {
-      background: #f8fafc;
-      border: 1px solid var(--surface-border);
-      border-radius: 12px;
-      padding: 1.3rem;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
-    }
-
-    .metric-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 0.75rem;
-      margin-top: 0.75rem;
-    }
-
-    .metric-box {
-      background: #ffffff;
-      border: 1px solid var(--surface-border);
-      border-radius: 8px;
-      padding: 0.65rem 0.85rem;
-      border-left: 3.5px solid var(--primary);
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
-    }
-
-    .metric-box.accent {
-      border-left-color: var(--accent);
-    }
-
-    .metric-box.warning {
-      border-left-color: var(--warning);
-    }
-
-    .metric-val {
-      font-size: 1.35rem;
-      font-weight: 800;
-      color: var(--text);
-    }
-
-    .metric-label {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      font-weight: 600;
-    }
-
-    ul.clean-list {
-      list-style: none;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.05rem 1.15rem;
       display: flex;
       flex-direction: column;
       gap: 0.75rem;
     }
 
-    ul.clean-list li {
-      font-size: 0.98rem;
-      line-height: 1.45;
-      color: #334155;
+    .card-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--primary-dark);
       display: flex;
-      align-items: flex-start;
-      gap: 0.6rem;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .callout {
+      padding: 0.8rem 1rem;
+      border-radius: var(--radius-md);
+      border-left: 4px solid var(--primary);
+      background: var(--primary-soft);
+      font-size: 0.92rem;
+      color: var(--text);
+    }
+
+    .callout.accent {
+      border-left-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .callout.warning {
+      border-left-color: var(--amber);
+      background: var(--amber-soft);
+    }
+
+    .callout.danger {
+      border-left-color: var(--danger);
+      background: var(--danger-soft);
+    }
+
+    /* Cover Hero */
+    .hero-banner {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 58%, #0f766e 100%);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: clamp(1.3rem, 2.5vw, 2rem);
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+      box-shadow: 0 12px 28px -12px rgba(15, 23, 42, 0.45);
+    }
+
+    .hero-kicker {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #93c5fd;
+    }
+
+    .hero-title {
+      font-size: clamp(1.55rem, 3vw, 2.3rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+    }
+
+    .hero-sub {
+      font-size: 1rem;
+      color: #e2e8f0;
+      max-width: 72ch;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem 1.4rem;
+      font-size: 0.88rem;
+      color: #cbd5e1;
+      margin-top: 0.25rem;
+    }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.9rem;
+    }
+
+    @media (max-width: 780px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--primary);
+      border-radius: var(--radius-md);
+      padding: 0.85rem 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+
+    .kpi-card.accent { border-top-color: var(--accent); }
+    .kpi-card.amber { border-top-color: var(--amber); }
+
+    .kpi-num {
+      font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.02em;
+    }
+
+    .kpi-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .kpi-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* Pipeline SVG Box */
+    .diagram-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 0.85rem 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .diagram-box svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Lists */
+    ul.clean-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    ul.clean-list li {
+      position: relative;
+      padding-left: 1.15rem;
+      font-size: 0.92rem;
+      color: #334155;
+    }
+
+    ul.clean-list li::before {
+      content: "▸";
+      position: absolute;
+      left: 0;
+      color: var(--primary);
+      font-weight: 800;
     }
 
     ul.clean-list li strong {
       color: var(--text);
     }
 
-    .bullet {
-      color: var(--primary);
-      font-weight: bold;
+    /* Predictor Chips */
+    .chip-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.55rem;
     }
 
-    /* Images */
-    .img-container {
-      width: 100%;
-      height: 100%;
-      max-height: 470px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: #ffffff;
-      border-radius: 12px;
-      border: 1px solid var(--surface-border);
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
-      overflow: hidden;
-      padding: 0.5rem;
+    .chip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3.5px solid var(--primary);
+      border-radius: 8px;
+      padding: 0.55rem 0.75rem;
     }
 
-    .img-container img {
-      max-width: 100%;
-      max-height: 100%;
-      object-fit: contain;
-      border-radius: 6px;
-    }
-
-    /* Tables */
-    table.data-table {
-      width: 100%;
-      border-collapse: collapse;
+    .chip strong {
+      display: block;
       font-size: 0.85rem;
-      text-align: left;
+      color: var(--text);
     }
 
-    table.data-table th {
-      background: rgba(2, 132, 199, 0.08);
-      color: #0369a1;
-      padding: 0.6rem 0.8rem;
-      font-weight: 700;
-      border-bottom: 2px solid var(--surface-border);
-    }
-
-    table.data-table td {
-      padding: 0.55rem 0.8rem;
-      border-bottom: 1px solid #f1f5f9;
-      color: #334155;
-    }
-
-    table.data-table tr.highlight {
-      background: rgba(5, 150, 105, 0.08);
-      font-weight: 600;
-    }
-
-    table.data-table tr.highlight td {
-      color: #047857;
-    }
-
-    /* Footer & Controls */
-    .controls {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 0.8rem 2rem;
-      background: #ffffff;
-      border-top: 1px solid var(--surface-border);
-      font-size: 0.85rem;
+    .chip span {
+      font-size: 0.78rem;
       color: var(--text-muted);
     }
 
-    .btn-group {
+    /* Figures & Zoomable Media */
+    figure.visual-frame {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 0.65rem;
       display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      height: 100%;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .figure-btn {
+      border: none;
+      background: transparent;
+      padding: 0;
+      cursor: zoom-in;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex: 1;
+      min-height: 200px;
+      border-radius: 6px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .figure-btn img {
+      max-width: 100%;
+      max-height: 410px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    .zoom-badge {
+      position: absolute;
+      right: 8px;
+      bottom: 8px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: rgba(15, 23, 42, 0.76);
+      color: #ffffff;
+      padding: 0.22rem 0.55rem;
+      border-radius: 999px;
+      pointer-events: none;
+    }
+
+    figcaption {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-align: center;
+      padding: 0 0.25rem;
+    }
+
+    /* Tabs for Multi-Chart Slides */
+    .chart-tabs {
+      display: flex;
+      flex-direction: column;
       gap: 0.6rem;
+      height: 100%;
     }
 
-    button.nav-btn {
-      background: #f8fafc;
-      color: var(--text);
-      border: 1px solid var(--surface-border);
-      padding: 0.4rem 1rem;
+    .tablist {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .tab-btn {
+      min-block-size: 36px;
+      padding: 0.35rem 0.85rem;
       border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      font-weight: 700;
       cursor: pointer;
-      font-weight: 600;
-      transition: all 0.15s;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
     }
 
-    button.nav-btn:hover {
+    .tab-btn[aria-selected="true"] {
       background: var(--primary);
       color: #ffffff;
       border-color: var(--primary);
     }
 
-    .hint {
+    .tab-panel {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .tab-panel[hidden] {
+      display: none;
+    }
+
+    /* Responsive Accessible Tables */
+    .table-wrapper {
+      overflow: auto;
+      max-inline-size: 100%;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      container-type: inline-size;
+    }
+
+    table.data-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 0.84rem;
+      text-align: left;
+    }
+
+    table.data-table caption {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-align: left;
+      padding: 0.55rem 0.75rem 0.35rem;
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--border);
+    }
+
+    table.data-table th,
+    table.data-table td {
+      padding: 0.5rem 0.65rem;
+      border-bottom: 1px solid #e2e8f0;
+      vertical-align: middle;
+    }
+
+    table.data-table thead th {
+      background: #eff6ff;
+      color: var(--primary-dark);
+      font-weight: 700;
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 1;
+    }
+
+    table.data-table tbody th {
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    table.data-table td.num,
+    table.data-table th.num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    table.data-table tr.row-best {
+      background: var(--accent-soft);
+    }
+
+    table.data-table tr.row-best th,
+    table.data-table tr.row-best td {
+      color: #065f46;
+      font-weight: 700;
+    }
+
+    table.data-table tr.row-rf {
+      background: var(--primary-soft);
+    }
+
+    /* Footer Navigation */
+    nav.deck-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.65rem 1.4rem;
+      background: var(--surface-alt);
+      border-top: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .nav-dots {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      align-items: center;
+    }
+
+    .dot-btn {
+      min-inline-size: 32px;
+      min-block-size: 32px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
       color: var(--text-muted);
       font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .dot-btn[aria-current="step"] {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .nav-btn {
+      min-block-size: 38px;
+      padding: 0.4rem 0.95rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+    }
+
+    .nav-btn:hover:not(:disabled) {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .nav-hint {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* Lightbox Native Dialog */
+    dialog#zoom-dialog {
+      margin: auto;
+      max-width: min(1150px, 94vw);
+      max-height: 92dvh;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1rem;
+      background: #ffffff;
+      box-shadow: 0 25px 60px rgba(15, 23, 42, 0.35);
+    }
+
+    dialog#zoom-dialog::backdrop {
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(2px);
+    }
+
+    .dialog-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .dialog-bar p {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .dialog-img-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      max-height: 76dvh;
+      overflow: auto;
+    }
+
+    .dialog-img-wrap img {
+      max-width: 100%;
+      max-height: 74dvh;
+      object-fit: contain;
+    }
+
+    /* Print / Export PDF */
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+      .deck-shell {
+        box-shadow: none;
+        border: none;
+        width: 100%;
+        min-block-size: auto;
+      }
+      .progress-track, nav.deck-nav, .zoom-badge, .tablist {
+        display: none !important;
+      }
+      .slide {
+        display: flex !important;
+        page-break-after: always;
+        break-after: page;
+        padding: 0.6cm 0.9cm;
+        min-block-size: 96vh;
+      }
+      .tab-panel[hidden] {
+        display: flex !important;
+        margin-top: 0.5rem;
+      }
     }
   </style>
 </head>
 <body>
-
-  <div id="presentation-container">
-
-    <!-- SLIDE 1 -->
-    <div class="slide active" id="slide-1">
-      <div class="slide-header">
-        <div>
-          <div class="slide-subtitle">Grupo 10 · Ciencia de Datos</div>
-          <h1 class="slide-title">¿Qué predecimos y cuáles son las entradas?</h1>
-        </div>
-        <div class="slide-badge">01 / 04</div>
-      </div>
-
-      <div class="slide-body grid-2">
-        <div class="card">
-          <ul class="clean-list">
-            <li><span class="bullet">•</span> <div><strong>Variable Objetivo:</strong> <code>account_fin</code> (1 = Tiene cuenta formal [50,1%], 0 = No tiene cuenta [49,9%]).</div></li>
-            <li><span class="bullet">•</span> <div><strong>Población Filtrada:</strong> 18.927 adultos en <strong>20 países de América Latina y el Caribe</strong> (Global Findex 2017).</div></li>
-            <li><span class="bullet">•</span> <div><strong>6 Entradas del Algoritmo (Demanda y Tecnología):</strong>
-              <div class="metric-grid">
-                <div class="metric-box">
-                  <div class="metric-val">15 - 99</div>
-                  <div class="metric-label">Edad (años)</div>
-                </div>
-                <div class="metric-box">
-                  <div class="metric-val">Primaria / Sec / Ter</div>
-                  <div class="metric-label">Educación (sin dk/rf)</div>
-                </div>
-                <div class="metric-box">
-                  <div class="metric-val">Q1 - Q5</div>
-                  <div class="metric-label">Quintil de Ingreso</div>
-                </div>
-                <div class="metric-box accent">
-                  <div class="metric-val">Sí / No</div>
-                  <div class="metric-label">Teléfono Celular Propio</div>
-                </div>
-              </div>
-            </div></li>
-            <li><span class="bullet">•</span> <div><strong>Otras 2 Entradas:</strong> Sexo (Hombre / Mujer) y Participación Laboral (Activo / Inactivo).</div></li>
-          </ul>
-        </div>
-
-        <div class="img-container">
-          <img src="../outputs/figures/account_by_education.png" alt="Inclusión por Educación (Sin dk/rf)">
-        </div>
-      </div>
+  <div class="deck-shell">
+    <div class="progress-track" aria-hidden="true">
+      <div class="progress-fill" id="progress-fill"></div>
     </div>
 
-    <!-- SLIDE 2 -->
-    <div class="slide" id="slide-2">
-      <div class="slide-header">
-        <div>
-          <div class="slide-subtitle">Metodología de Evaluación</div>
-          <h1 class="slide-title">Diseño Experimental y Modelos Entrenados</h1>
+    <p class="visually-hidden" id="live-status" aria-live="polite">Diapositiva 1 de 8: Resumen ejecutivo</p>
+
+    <main class="slides-viewport" id="slides-viewport">
+
+      <!-- SLIDE 1: PORTADA & RESUMEN EJECUTIVO -->
+      <section class="slide active" data-title="Resumen ejecutivo" aria-roledescription="diapositiva" aria-label="Diapositiva 1: Resumen ejecutivo">
+        <div class="hero-banner">
+          <div class="hero-kicker">UTFSM · INF-396 Introducción a la Ciencia de Datos · Proyecto Final</div>
+          <h1 class="hero-title">Brechas de Inclusión Financiera en América Latina y el Caribe</h1>
+          <p class="hero-sub">
+            Predicción e interpretación de la tenencia de cuentas en instituciones financieras formales mediante Regresión Logística y Random Forest sobre <strong>Global Findex 2017</strong>, evaluando el impacto estructural de incorporar el país.
+          </p>
+          <div class="hero-meta">
+            <span><strong>Grupo 10:</strong> Isaías Carte y Rodrigo Ramírez</span>
+            <span><strong>Fecha:</strong> 4 de diciembre de 2026</span>
+          </div>
         </div>
-        <div class="slide-badge">02 / 04</div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-num">18.927</div>
+            <div class="kpi-label">Adultos en la muestra</div>
+            <div class="kpi-sub">20 economías LAC · 0,64% descartado</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-num">50,1%</div>
+            <div class="kpi-label">Con cuenta (muestra)</div>
+            <div class="kpi-sub">54,5% al ponderar por población</div>
+          </div>
+          <div class="kpi-card accent">
+            <div class="kpi-num">0,711 → 0,755</div>
+            <div class="kpi-label">Salto en ROC-AUC</div>
+            <div class="kpi-sub">Logística + país supera al mejor sin país</div>
+          </div>
+          <div class="kpi-card amber">
+            <div class="kpi-num">11,1×</div>
+            <div class="kpi-label">Brecha entre países</div>
+            <div class="kpi-sub">OR Trinidad y Tobago (3,88) vs Nicaragua (0,35)</div>
+          </div>
+        </div>
+
+        <div class="diagram-box">
+          <div class="card-title">Flujo reproducible del proyecto</div>
+          <svg role="img" viewBox="0 0 980 98" aria-label="Flujo metodológico de cinco etapas: Global Findex 2017, Limpieza LAC, Partición 80/20, Modelos sin país y Extensión logística con país">
+            <defs>
+              <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+              </marker>
+            </defs>
+            <rect x="8" y="14" width="170" height="70" rx="10" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+            <text x="93" y="42" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">1. Global Findex 2017</text>
+            <text x="93" y="62" text-anchor="middle" font-size="11.5" fill="#334155">154.923 → 19.048 LAC</text>
+
+            <line x1="182" y1="49" x2="206" y2="49" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+            <rect x="210" y="14" width="168" height="70" rx="10" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+            <text x="294" y="42" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">2. Limpieza (NB 01)</text>
+            <text x="294" y="62" text-anchor="middle" font-size="11.5" fill="#334155">18.927 completos · 6 vars.</text>
+
+            <line x1="382" y1="49" x2="406" y2="49" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+            <rect x="410" y="14" width="168" height="70" rx="10" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/>
+            <text x="494" y="42" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">3. Partición 80 / 20</text>
+            <text x="494" y="62" text-anchor="middle" font-size="11.5" fill="#334155">15.141 train · 3.786 test</text>
+
+            <line x1="582" y1="49" x2="606" y2="49" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+            <rect x="610" y="14" width="168" height="70" rx="10" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+            <text x="694" y="42" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">4. Modelos Base (02–04)</text>
+            <text x="694" y="62" text-anchor="middle" font-size="11.5" fill="#334155">Logística vs Random Forest</text>
+
+            <line x1="782" y1="49" x2="806" y2="49" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+            <rect x="810" y="14" width="162" height="70" rx="10" fill="#ecfdf5" stroke="#0f766e" stroke-width="2"/>
+            <text x="891" y="42" text-anchor="middle" font-size="13" font-weight="700" fill="#065f46">5. Logística + País (05)</text>
+            <text x="891" y="62" text-anchor="middle" font-size="11.5" fill="#065f46">AUC 0,755 · Sens. 68,2%</text>
+          </svg>
+        </div>
+      </section>
+
+      <!-- SLIDE 2: DATOS Y COBERTURA REGIONAL -->
+      <section class="slide" data-title="Datos y cobertura regional" aria-roledescription="diapositiva" aria-label="Diapositiva 2: Datos y cobertura regional">
+        <header class="slide-header">
+          <div>
+            <div class="eyebrow">01 · Datos y Alcance Geográfico</div>
+            <h2 class="slide-heading">20 economías de LAC y seis predictores individuales</h2>
+          </div>
+          <span class="slide-tag">02 / 08</span>
+        </header>
+
+        <div class="slide-grid cols-wide-left">
+          <div class="card">
+            <div class="card-title">Universo, limpieza y variable objetivo</div>
+            <ul class="clean-list">
+              <li><strong>Objetivo (<code>account_fin</code>):</strong> 1 si tiene cuenta financiera formal (50,14% muestral; 54,45% ponderado), 0 si no (49,86%).</li>
+              <li><strong>Cobertura regional:</strong> 17 economías de <code>regionwb</code> LAC más Chile, Uruguay y Trinidad y Tobago por geografía (19.048 filas iniciales).</li>
+              <li><strong>Depuración estricta:</strong> códigos <em>no sabe</em> / <em>no responde</em> en educación (72) y móvil (34), más 18 edades faltantes → <strong>121 filas descartadas (0,64%)</strong>.</li>
+            </ul>
+
+            <div class="card-title" style="margin-top: 0.2rem;">Entradas individuales del modelo base</div>
+            <div class="chip-grid">
+              <div class="chip"><strong>age</strong><span>15 a 99 años (centrada en media)</span></div>
+              <div class="chip"><strong>educ</strong><span>Primaria [ref], Secundaria, Terciaria</span></div>
+              <div class="chip"><strong>inc_q</strong><span>Quintil 1 [ref] a 5 dentro del país</span></div>
+              <div class="chip"><strong>mobileowner</strong><span>No tiene [ref] vs Tiene móvil</span></div>
+              <div class="chip"><strong>emp_in</strong><span>Fuera FL [ref] vs En fuerza laboral</span></div>
+              <div class="chip"><strong>female</strong><span>Hombre [ref] vs Mujer</span></div>
+            </div>
+
+            <div class="callout warning">
+              <strong>Brecha descriptiva extrema:</strong> entre países, la tenencia ponderada va de <strong>28,1% en Haití</strong> a <strong>80,8% en Trinidad y Tobago</strong> (52,8 pp de amplitud).
+            </div>
+          </div>
+
+          <figure class="visual-frame">
+            <button type="button" class="figure-btn" data-zoom-src="../outputs/figures/account_by_country.png" data-zoom-caption="Porcentaje ponderado con cuenta financiera por economía en América Latina y el Caribe (Global Findex 2017)">
+              <img src="../outputs/figures/account_by_country.png" alt="Gráfico de barras horizontales de tenencia de cuenta por economía, desde Haití con 28,1% hasta Trinidad y Tobago con 80,8%">
+              <span class="zoom-badge">Ampliar</span>
+            </button>
+            <figcaption>Cobertura ponderada por país: brecha de 52,8 pp entre Haití (28,1%) y Trinidad y Tobago (80,8%).</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: BRECHAS SOCIODEMOGRÁFICAS -->
+      <section class="slide" data-title="Brechas sociodemográficas" aria-roledescription="diapositiva" aria-label="Diapositiva 3: Brechas sociodemográficas">
+        <header class="slide-header">
+          <div>
+            <div class="eyebrow">02 · Análisis Exploratorio (EDA)</div>
+            <h2 class="slide-heading">Educación, ingreso y teléfono lideran las brechas descriptivas</h2>
+          </div>
+          <span class="slide-tag">03 / 08</span>
+        </header>
+
+        <div class="slide-grid cols-2">
+          <figure class="visual-frame">
+            <button type="button" class="figure-btn" data-zoom-src="../outputs/figures/account_by_education.png" data-zoom-caption="Tenencia de cuenta financiera según nivel educativo (ponderación regional)">
+              <img src="../outputs/figures/account_by_education.png" alt="Gráfico de barras por educación: Primaria o menos 43,8%, Secundaria 56,9%, Terciaria o más 77,5%">
+              <span class="zoom-badge">Ampliar</span>
+            </button>
+            <figcaption><strong>Educación:</strong> salto de +33,7 pp entre primaria o menos (43,8%) y terciaria o más (77,5%).</figcaption>
+          </figure>
+
+          <figure class="visual-frame">
+            <button type="button" class="figure-btn" data-zoom-src="../outputs/figures/account_by_income.png" data-zoom-caption="Tenencia de cuenta financiera según quintil de ingreso del hogar (ponderación regional)">
+              <img src="../outputs/figures/account_by_income.png" alt="Gráfico de barras por quintil de ingreso: Quintil 1 39,0% hasta Quintil 5 73,8%">
+              <span class="zoom-badge">Ampliar</span>
+            </button>
+            <figcaption><strong>Ingreso:</strong> gradiente monotónico de +34,8 pp del quintil más pobre (39,0%) al más rico (73,8%).</figcaption>
+          </figure>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card accent">
+            <div class="kpi-num">60,0% vs 33,4%</div>
+            <div class="kpi-label">Teléfono móvil</div>
+            <div class="kpi-sub">+26,5 pp entre quienes tienen celular</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-num">59,6% vs 43,5%</div>
+            <div class="kpi-label">Fuerza laboral</div>
+            <div class="kpi-sub">+16,1 pp en participantes laborales</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-num">38,6% → 61,9%</div>
+            <div class="kpi-label">Edad (no lineal)</div>
+            <div class="kpi-sub">Sube de 15–24 a 25–34 y luego estabiliza</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-num">57,7% vs 51,5%</div>
+            <div class="kpi-label">Sexo (H vs M)</div>
+            <div class="kpi-sub">Brecha marginal de 6,2 pp</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: DISEÑO EXPERIMENTAL Y METODOLOGÍA -->
+      <section class="slide" data-title="Metodología y validación" aria-roledescription="diapositiva" aria-label="Diapositiva 4: Metodología y validación">
+        <header class="slide-header">
+          <div>
+            <div class="eyebrow">03 · Metodología</div>
+            <h2 class="slide-heading">Protocolo común sin fuga de datos y cuatro familias evaluadas</h2>
+          </div>
+          <span class="slide-tag">04 / 08</span>
+        </header>
+
+        <div class="slide-grid cols-3">
+          <div class="card">
+            <div class="card-title">1. Partición e integridad</div>
+            <ul class="clean-list">
+              <li><strong>Split fijo 80/20 estratificado</strong> (<code>random_state=42</code>): 15.141 entrenamiento y 3.786 prueba.</li>
+              <li><strong>Preprocesamiento ajustado solo en train:</strong> media de edad (41,88 años) y codificación One-Hot con referencias explícitas.</li>
+              <li><strong>Evaluación común:</strong> sin pesos muestrales, umbral 0,5 y clase positiva <strong>sin cuenta (0)</strong> para medir sensibilidad.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <div class="card-title">2. Modelos sin país</div>
+            <ul class="clean-list">
+              <li><strong>Baseline mayoritario:</strong> predice siempre «con cuenta» (accuracy 50,13%, AUC 0,500).</li>
+              <li><strong>Regresión logística:</strong> penalización L2 (<code>C=1</code>, L-BFGS) para obtener <em>odds ratios</em> interpretables.</li>
+              <li><strong>Random Forest base y ajustado:</strong> búsqueda aleatoria de 16 configs (5-fold CV en train, AUC) → 300 árboles, <code>max_depth=8</code>, <code>min_samples_leaf=15</code>.</li>
+            </ul>
+          </div>
+
+          <div class="card" style="border-color: #99f6e4; background: #f0fdfa;">
+            <div class="card-title" style="color: #0f766e;">3. Extensión con país y rigor</div>
+            <ul class="clean-list">
+              <li><strong>Logística con país (NB 05):</strong> agrega 19 dummies de economía (referencia <strong>Argentina</strong>, 52,7% con cuenta).</li>
+              <li><strong>Validación cruzada (5 folds):</strong> verifica ausencia de sobreajuste al sumar 19 indicadores.</li>
+              <li><strong>Pruebas estadísticas:</strong> <em>bootstrap</em> pareado (2.000 remuestreos), permutación (30 rep.) y chequeo con <code>C=100</code>.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="callout accent">
+          <strong>Control de reproducibilidad verificado:</strong> todos los modelos utilizan exactamente los mismos índices guardados en <code>model_split_indices.csv</code> y las pipelines persisten en <code>models/*.joblib</code>.
+        </div>
+      </section>
+
+      <!-- SLIDE 5: RESULTADOS SIN PAÍS (LOGÍSTICA VS RANDOM FOREST) -->
+      <section class="slide" data-title="Modelos sin país" aria-roledescription="diapositiva" aria-label="Diapositiva 5: Comparación de modelos sin país">
+        <header class="slide-header">
+          <div>
+            <div class="eyebrow">04 · Modelos Base (Solo 6 Predictores Individuales)</div>
+            <h2 class="slide-heading">Random Forest ajustado lidera por poco; ambos coinciden en variables</h2>
+          </div>
+          <span class="slide-tag">05 / 08</span>
+        </header>
+
+        <div class="slide-grid cols-wide-left">
+          <div style="display: flex; flex-direction: column; gap: 0.85rem;">
+            <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="cap-sin-pais">
+              <table class="data-table">
+                <caption id="cap-sin-pais">Desempeño en prueba (n = 3.786) con seis predictores individuales</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Modelo</th>
+                    <th scope="col" class="num">Accuracy</th>
+                    <th scope="col" class="num">ROC-AUC</th>
+                    <th scope="col" class="num">F1 macro</th>
+                    <th scope="col" class="num">Sens. (0)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Baseline mayoritario</th>
+                    <td class="num">0,501</td>
+                    <td class="num">0,500</td>
+                    <td class="num">0,334</td>
+                    <td class="num">0,000</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Regresión logística</th>
+                    <td class="num">0,642</td>
+                    <td class="num">0,698</td>
+                    <td class="num">0,641</td>
+                    <td class="num">0,623</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Random Forest base</th>
+                    <td class="num">0,606</td>
+                    <td class="num">0,645</td>
+                    <td class="num">0,606</td>
+                    <td class="num">0,575</td>
+                  </tr>
+                  <tr class="row-rf">
+                    <th scope="row">Random Forest ajustado</th>
+                    <td class="num">0,653</td>
+                    <td class="num">0,711</td>
+                    <td class="num">0,653</td>
+                    <td class="num">0,651</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="card">
+              <ul class="clean-list">
+                <li><strong>Ventaja real pero pequeña:</strong> RF ajustado supera a la logística en <strong>+1,2 pp en ROC-AUC</strong> (IC 95%: <code>[0,5; 2,0] pp</code>) y <strong>+1,2 pp en Accuracy</strong> (<code>[0,1; 2,3] pp</code>).</li>
+                <li><strong>Sobreajuste evitado:</strong> limitar la profundidad a 8 y exigir 15 casos por hoja rescata +6,6 pp de AUC frente al RF base (0,645 → 0,711).</li>
+                <li><strong>Por qué gana ligeramente RF:</strong> capta la relación <strong>no lineal de la edad</strong> (peso por permutación 0,049 vs 0,033 en logística), mientras sexo casi no aporta (&lt; 0,003).</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="chart-tabs" data-tabs>
+            <div class="tablist" role="tablist" aria-label="Gráficos de modelos sin país">
+              <button type="button" class="tab-btn" role="tab" aria-selected="true" aria-controls="panel-roc-base" id="tab-roc-base">Curvas ROC</button>
+              <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-perm-base" id="tab-perm-base" tabindex="-1">Importancia por permutación</button>
+            </div>
+            <div class="tab-panel" role="tabpanel" id="panel-roc-base" aria-labelledby="tab-roc-base">
+              <figure class="visual-frame">
+                <button type="button" class="figure-btn" data-zoom-src="../outputs/figures/comparison_roc_curves.png" data-zoom-caption="Curvas ROC de los modelos sin país en el conjunto de prueba">
+                  <img src="../outputs/figures/comparison_roc_curves.png" alt="Curvas ROC comparando Regresión logística (AUC 0,698), Random Forest base (0,645) y Random Forest ajustado (0,711)">
+                  <span class="zoom-badge">Ampliar</span>
+                </button>
+                <figcaption>Las curvas ROC de Logística (0,698) y RF ajustado (0,711) corren muy próximas.</figcaption>
+              </figure>
+            </div>
+            <div class="tab-panel" role="tabpanel" id="panel-perm-base" aria-labelledby="tab-perm-base" hidden>
+              <figure class="visual-frame">
+                <button type="button" class="figure-btn" data-zoom-src="../outputs/figures/comparison_permutation_importance.png" data-zoom-caption="Importancia por permutación (caída de ROC-AUC, 30 repeticiones)">
+                  <img src="../outputs/figures/comparison_permutation_importance.png" alt="Gráfico de barras de importancia por permutación: Educación, Edad, Teléfono móvil, Quintil de ingreso, Participación laboral y Sexo">
+                  <span class="zoom-badge">Ampliar</span>
+                </button>
+                <figcaption>Educación lidera en ambos; Edad pesa más en Random Forest por su patrón no lineal.</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: IMPACTO DEL PAÍS EN MÉTRICAS -->
+      <section class="slide" data-title="Impacto del país en métricas" aria-roledescription="diapositiva" aria-label="Diapositiva 6: Impacto de incluir el país en las métricas">
+        <header class="slide-header">
+          <div>
+            <div class="eyebrow">05 · Regresión Logística con País</div>
+            <h2 class="slide-heading">Incluir el país aporta +5,7 pp de AUC (4,5× más que cambiar de algoritmo)</h2>
+          </div>
+          <span class="slide-tag">06 / 08</span>
+        </header>
+
+        <div class="slide-grid cols-wide-left">
+          <div style="display: flex; flex-direction: column; gap: 0.85rem;">
+            <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="cap-con-pais">
+              <table class="data-table">
+                <caption id="cap-con-pais">Comparación en prueba (n = 3.786): efecto de agregar país a la logística</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Modelo</th>
+                    <th scope="col" class="num">Accuracy</th>
+                    <th scope="col" class="num">ROC-AUC</th>
+                    <th scope="col" class="num">F1 macro</th>
+                    <th scope="col" class="num">Sens. (0)</th>
+                    <th scope="col" class="num">Espec.</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Logística (sin país)</th>
+                    <td class="num">0,6416</td>
+                    <td class="num">0,6981</td>
+                    <td class="num">0,6414</td>
+                    <td class="num">0,6229</td>
+                    <td class="num">0,6602</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">RF ajustado (sin país)</th>
+                    <td class="num">0,6532</td>
+                    <td class="num">0,7105</td>
+                    <td class="num">0,6532</td>
+                    <td class="num">0,6510</td>
+                    <td class="num">0,6554</td>
+                  </tr>
+                  <tr class="row-best">
+                    <th scope="row">Logística con país</th>
+                    <td class="num">0,6859</td>
+                    <td class="num">0,7547</td>
+                    <td class="num">0,6859</td>
+                    <td class="num">0,6817</td>
+                    <td class="num">0,6902</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="card">
+              <ul class="clean-list">
+                <li><strong>Mejora significativa (Bootstrap IC 95%):</strong> frente a logística sin país gana <strong>+5,67 pp</strong> en ROC-AUC (<code>[4,57; 6,76]</code>), <strong>+4,44 pp</strong> en Accuracy y <strong>+5,88 pp</strong> en Sensibilidad.</li>
+                <li><strong>Supera al RF ajustado sin país:</strong> +4,42 pp en ROC-AUC (<code>[3,09; 5,76]</code>) y +3,28 pp en Accuracy.</li>
+                <li><strong>Estabilidad sin sobreajuste (5-fold CV):</strong> ROC-AUC <code>0,7522 ± 0,0048</code> y Accuracy <code>0,6832 ± 0,0041</code>.</li>
+                <li><strong>Impacto en excluidos detectados:</strong> las personas sin cuenta omitidas (FN) bajan de <strong>712 a 601</strong> (111 adicionales detectadas).</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="chart-tabs" data-tabs>
+            <div class="tablist" role="tablist" aria-label="Gráficos de desempeño con país">
+              <button type="button" class="tab-btn" role="tab" aria-selected="true" aria-controls="panel-roc-pais" id="tab-roc-pais">Curva ROC comparada</button>
+              <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-cm-pais" id="tab-cm-pais" tabindex="-1">Matrices de confusión</button>
+            </div>
+            <div class="tab-panel" role="tabpanel" id="panel-roc-pais" aria-labelledby="tab-roc-pais">
+              <figure class="visual-frame">
+                <button type="button" class="figure-btn" data-zoom-src="../outputs/figures/logistic_country_roc_comparison.png" data-zoom-caption="Curvas ROC en prueba: Logística con país (0,7547) vs modelos sin país">
+                  <img src="../outputs/figures/logistic_country_roc_comparison.png" alt="Curvas ROC mostrando la separación de la Logística con país (AUC 0,7547) por encima de RF ajustado (0,7105) y Logística sin país (0,6981)">
+                  <span class="zoom-badge">Ampliar</span>
+                </button>
+                <figcaption>La curva verde (Logística con país, AUC 0,7547) domina uniformemente todo el rango.</figcaption>
+              </figure>
+            </div>
+            <div class="tab-panel" role="tabpanel" id="panel-cm-pais" aria-labelledby="tab-cm-pais" hidden>
+              <figure class="visual-frame">
+                <button type="button" class="figure-btn" data-zoom-src="../outputs/figures/logistic_country_confusion_matrix.png" data-zoom-caption="Matrices de confusión en prueba: Logística sin país vs Logística con país">
+                  <img src="../outputs/figures/logistic_country_confusion_matrix.png" alt="Matrices de confusión: los falsos negativos sin cuenta caen de 712 a 601 y los falsos positivos de 645 a 588">
+                  <span class="zoom-badge">Ampliar</span>
+                </button>
+                <figcaption>Mejora simultánea en detección de personas sin cuenta (62,3% → 68,2%) y con cuenta (66,0% → 69,0%).</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 7: CAMBIO EN COEFICIENTES Y EFECTO PAÍS -->
+      <section class="slide" data-title="Coeficientes y efecto país" aria-roledescription="diapositiva" aria-label="Diapositiva 7: Cambio en coeficientes y efectos por país">
+        <header class="slide-header">
+          <div>
+            <div class="eyebrow">06 · Interpretabilidad &amp; Sesgos Composicionales</div>
+            <h2 class="slide-heading">Cómo cambian los coeficientes al controlar por país (y cuánto pesa cada economía)</h2>
+          </div>
+          <span class="slide-tag">07 / 08</span>
+        </header>
+
+        <div class="slide-grid cols-2">
+          <figure class="visual-frame">
+            <button type="button" class="figure-btn" data-zoom-src="../outputs/figures/logistic_country_coefficients_shift.png" data-zoom-caption="Cambio en Odds Ratios sociodemográficos al incorporar el país (estables con C=100)">
+              <img src="../outputs/figures/logistic_country_coefficients_shift.png" alt="Gráfico comparativo de Odds Ratios sin país frente a con país: Quintil 5 sube de 2,33 a 2,70 (+16,0%), Teléfono móvil baja de 2,40 a 2,17 (-9,9%)">
+              <span class="zoom-badge">Ampliar</span>
+            </button>
+            <figcaption><strong>Quintil 5 sube +16,0%</strong> (OR 2,33 → 2,70, superando a teléfono); <strong>Móvil (−9,9%)</strong> y <strong>Edad (β −27,4%)</strong> se atenúan porque antes absorbían efecto país.</figcaption>
+          </figure>
+
+          <div class="chart-tabs" data-tabs>
+            <div class="tablist" role="tablist" aria-label="Visualización de efecto país y permutación">
+              <button type="button" class="tab-btn" role="tab" aria-selected="true" aria-controls="panel-or-pais" id="tab-or-pais">Odds Ratios por país</button>
+              <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-perm-pais" id="tab-perm-pais" tabindex="-1">Permutación con país</button>
+            </div>
+            <div class="tab-panel" role="tabpanel" id="panel-or-pais" aria-labelledby="tab-or-pais">
+              <figure class="visual-frame">
+                <button type="button" class="figure-btn" data-zoom-src="../outputs/figures/logistic_country_odds_ratios.png" data-zoom-caption="Odds Ratios ajustados por país frente a Argentina (OR = 1,00)">
+                  <img src="../outputs/figures/logistic_country_odds_ratios.png" alt="Odds ratios ajustados de las 20 economías frente a Argentina: Trinidad y Tobago 3,88 hasta Nicaragua 0,35">
+                  <span class="zoom-badge">Ampliar</span>
+                </button>
+                <figcaption>A igualdad de perfil individual, Trinidad y Tobago (OR 3,88) multiplica por 11,1 las odds de Nicaragua (0,35).</figcaption>
+              </figure>
+            </div>
+            <div class="tab-panel" role="tabpanel" id="panel-perm-pais" aria-labelledby="tab-perm-pais" hidden>
+              <figure class="visual-frame">
+                <button type="button" class="figure-btn" data-zoom-src="../outputs/figures/logistic_country_permutation_importance.png" data-zoom-caption="Importancia por permutación en prueba: peso del país frente a atributos individuales">
+                  <img src="../outputs/figures/logistic_country_permutation_importance.png" alt="País lidera la importancia por permutación con caída de 0,1026 en ROC-AUC, seguido de Educación con 0,0368 y Quintil de ingreso con 0,0321">
+                  <span class="zoom-badge">Ampliar</span>
+                </button>
+                <figcaption>País domina la permutación (ΔAUC = 0,1026), casi triplicando a Educación (0,0368) y Quintil de ingreso (0,0321).</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 8: CONCLUSIONES, LIMITACIONES Y EQUIDAD -->
+      <section class="slide" data-title="Conclusiones y limitaciones" aria-roledescription="diapositiva" aria-label="Diapositiva 8: Conclusiones, limitaciones y equidad">
+        <header class="slide-header">
+          <div>
+            <div class="eyebrow">07 · Síntesis y Riesgos de Aplicación</div>
+            <h2 class="slide-heading">Conclusiones, límites del modelo y alerta de equidad por país</h2>
+          </div>
+          <span class="slide-tag">08 / 08</span>
+        </header>
+
+        <div class="slide-grid cols-wide-right">
+          <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+            <div class="callout accent">
+              <strong>Elección de modelo:</strong> sin país, <strong>Random Forest ajustado</strong> predice mejor (AUC 0,711) y la <strong>Logística</strong> explica casi igual (0,698). Dentro de las 20 economías observadas, la <strong>Logística con país</strong> domina claramente (AUC 0,755) conservando interpretabilidad transparente.
+            </div>
+
+            <div class="callout warning">
+              <strong>Limitaciones clave:</strong>
+              <ul class="clean-list" style="margin-top: 0.35rem;">
+                <li>Aun con país, omite al <strong>31,8% sin cuenta</strong> (barreras de oferta: costos, distancia, burocracia, informalidad).</li>
+                <li>Datos observacionales <strong>2017</strong> sin pesos muestrales; no implican causalidad ni generalizan a países no entrenados.</li>
+              </ul>
+            </div>
+
+            <div class="callout danger">
+              <strong>Riesgo de equidad (umbral fijo 0,5):</strong> no apto para decisiones individuales automatizadas. Con umbral único 0,5, la sensibilidad para detectar excluidos cae bajo 30% en países muy bancarizados (<strong>9,5% en Trinidad y Tobago</strong>, <strong>10,3% en Brasil</strong>) → requiere <strong>calibrar umbrales por país</strong>.
+            </div>
+          </div>
+
+          <figure class="visual-frame">
+            <button type="button" class="figure-btn" data-zoom-src="../outputs/figures/logistic_country_slice_accuracy.png" data-zoom-caption="Cambio en Accuracy por economía al incluir el país en el modelo (puntos porcentuales)">
+              <img src="../outputs/figures/logistic_country_slice_accuracy.png" alt="Impacto en Accuracy por economía: mejora en 15 de 20 países, hasta +14,3 pp en Trinidad y Tobago y +13,8 pp en Paraguay">
+              <span class="zoom-badge">Ampliar</span>
+            </button>
+            <figcaption>La exactitud mejora en 15 de 20 economías (hasta +14,3 pp en TTO y +13,8 pp en PRY), pero el umbral 0,5 requiere ajuste local.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+    </main>
+
+    <nav class="deck-nav" aria-label="Navegación de diapositivas">
+      <div class="nav-dots" id="nav-dots" role="group" aria-label="Ir a diapositiva"></div>
+
+      <div class="nav-actions">
+        <span class="nav-hint">Flechas ←/→ · F pantalla completa · Clic en gráfico para ampliar</span>
+        <button type="button" class="nav-btn" id="prev-btn">◀ Anterior</button>
+        <span id="slide-counter" style="font-size: 0.85rem; font-weight: 700; color: var(--primary-dark); min-width: 48px; text-align: center;">1 / 8</span>
+        <button type="button" class="nav-btn" id="next-btn">Siguiente ▶</button>
+        <button type="button" class="nav-btn" id="fs-btn" title="Alternar pantalla completa (F)">⛶</button>
       </div>
-
-      <div class="slide-body grid-2">
-        <div class="card">
-          <ul class="clean-list">
-            <li><span class="bullet">•</span> <div><strong>Partición Estratificada 80 / 20:</strong>
-              <br>• Entrenamiento: <strong>15.141</strong> observaciones.
-              <br>• Prueba Holdout: <strong>3.786</strong> observaciones.
-            </div></li>
-            <li><span class="bullet">•</span> <div><strong>Validación Cruzada:</strong> 5 folds estratificados exclusivamente en entrenamiento para no tocar el test.</div></li>
-            <li><span class="bullet">•</span> <div><strong>Modelos Evaluados en el mismo Test:</strong>
-              <br>1. <strong>Baseline Mayoritario:</strong> Predecir siempre clase 1 (Accuracy = 50,13%).
-              <br>2. <strong>Regresión Logística L2:</strong> Modelo lineal interpretable.
-              <br>3. <strong>Random Forest:</strong> Base y ajustado (300 árboles, profundidad 8).
-              <br>4. <strong>Modelos con País:</strong> Sensibilidad con 19 dummies de contexto nacional.
-            </div></li>
-            <li><span class="bullet">•</span> <div><strong>Métrica Clave:</strong> Detección de no bancarizados (Sensibilidad en clase 0).</div></li>
-          </ul>
-        </div>
-
-        <div class="img-container">
-          <img src="../outputs/figures/logistic_confusion_matrix.png" alt="Matriz de Confusión">
-        </div>
-      </div>
-    </div>
-
-    <!-- SLIDE 3 -->
-    <div class="slide" id="slide-3">
-      <div class="slide-header">
-        <div>
-          <div class="slide-subtitle">Resultados: Regresión Logística</div>
-          <h1 class="slide-title">¿Qué características permiten predecir? (Odds Ratios)</h1>
-        </div>
-        <div class="slide-badge">03 / 04</div>
-      </div>
-
-      <div class="slide-body grid-2-rev">
-        <div class="img-container">
-          <img src="../outputs/figures/logistic_odds_ratios.png" alt="Odds Ratios Regresión Logística">
-        </div>
-
-        <div class="card">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>Característica</th>
-                <th>Odds Ratio (eᵝ)</th>
-                <th>Efecto Ajustado</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr class="highlight">
-                <td><strong>Educación Terciaria</strong></td>
-                <td><strong>4,24</strong></td>
-                <td>Cuadruplica odds vs primaria</td>
-              </tr>
-              <tr class="highlight">
-                <td><strong>Tiene Celular Propio</strong></td>
-                <td><strong>2,40</strong></td>
-                <td>Factor tecnológico dominante</td>
-              </tr>
-              <tr class="highlight">
-                <td><strong>Quintil 5 de Ingreso</strong></td>
-                <td><strong>2,33</strong></td>
-                <td>Fuerte brecha de ingresos</td>
-              </tr>
-              <tr>
-                <td>Educación Secundaria</td>
-                <td>1,80</td>
-                <td>Aumento progresivo</td>
-              </tr>
-              <tr>
-                <td>En Fuerza Laboral</td>
-                <td>1,56</td>
-                <td>Mayor probabilidad en activos</td>
-              </tr>
-              <tr>
-                <td>Edad (+1 año adicional)</td>
-                <td>1,02</td>
-                <td>+1,9% por año de edad</td>
-              </tr>
-              <tr>
-                <td>Mujer (vs Hombre)</td>
-                <td>0,94</td>
-                <td>Diferencia mínima de género</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </div>
-
-    <!-- SLIDE 4 -->
-    <div class="slide" id="slide-4">
-      <div class="slide-header">
-        <div>
-          <div class="slide-subtitle">Comparación de Modelos & Sensibilidad</div>
-          <h1 class="slide-title">¿Qué modelo es mejor y cuánto pesa el país?</h1>
-        </div>
-        <div class="slide-badge">04 / 04</div>
-      </div>
-
-      <div class="slide-body grid-2">
-        <div class="card">
-          <table class="data-table" style="font-size: 0.8rem;">
-            <thead>
-              <tr>
-                <th>Modelo</th>
-                <th>Accuracy</th>
-                <th>ROC-AUC</th>
-                <th>Sensibilidad (0)</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>Baseline Mayoritario</td>
-                <td>50,13%</td>
-                <td>0,500</td>
-                <td>0,0%</td>
-              </tr>
-              <tr>
-                <td>Regresión Logística Base</td>
-                <td>64,16%</td>
-                <td>0,698</td>
-                <td>62,29%</td>
-              </tr>
-              <tr class="highlight">
-                <td>Random Forest Ajustado</td>
-                <td><strong>65,32%</strong></td>
-                <td><strong>0,711</strong></td>
-                <td><strong>65,10%</strong></td>
-              </tr>
-              <tr class="highlight" style="background: rgba(2, 132, 199, 0.12); color: #0369a1;">
-                <td><strong>Logística + País</strong></td>
-                <td><strong>68,62%</strong></td>
-                <td><strong>0,755</strong></td>
-                <td><strong>68,17%</strong></td>
-              </tr>
-              <tr>
-                <td>Random Forest + País</td>
-                <td>67,99%</td>
-                <td>0,747</td>
-                <td>67,37%</td>
-              </tr>
-            </tbody>
-          </table>
-
-          <ul class="clean-list" style="margin-top: 0.85rem; font-size: 0.88rem;">
-            <li><span class="bullet">•</span> <div><strong>Duelo Base:</strong> Random Forest ajustado supera a Logística (+1,16 pp en Acc, +0,012 en AUC).</div></li>
-            <li><span class="bullet">•</span> <div><strong>Impacto del País:</strong> Agregar país eleva el AUC en <strong>+5,67 pp</strong> (a 0,755) y la detección al 68,2%.</div></li>
-            <li><span class="bullet">•</span> <div>El efecto país opera como un salto fijo aditivo, favoreciendo a la Logística.</div></li>
-          </ul>
-        </div>
-
-        <div class="img-container">
-          <img src="../outputs/figures/roc_curves_with_country.png" alt="Curvas ROC con País">
-        </div>
-      </div>
-    </div>
-
-    <!-- CONTROLS -->
-    <div class="controls">
-      <div>
-        <span class="hint"></span>
-      </div>
-      <div class="btn-group">
-        <button class="nav-btn" id="prev-btn">◀ Anterior</button>
-        <span id="slide-indicator" style="align-self: center; font-weight: 700; color: var(--primary); min-width: 60px; text-align: center;">1 / 4</span>
-        <button class="nav-btn" id="next-btn">Siguiente ▶</button>
-      </div>
-    </div>
-
+    </nav>
   </div>
 
+  <!-- Native Modal Dialog for Zooming Charts -->
+  <dialog id="zoom-dialog" aria-labelledby="zoom-title">
+    <div class="dialog-bar">
+      <p id="zoom-title">Vista ampliada</p>
+      <button type="button" class="nav-btn" id="close-zoom">Cerrar (Esc)</button>
+    </div>
+    <div class="dialog-img-wrap">
+      <img id="zoom-img" src="" alt="">
+    </div>
+  </dialog>
+
   <script>
-    let currentSlide = 1;
-    const totalSlides = 4;
+    (function () {
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const total = slides.length;
+      const dotsContainer = document.getElementById('nav-dots');
+      const prevBtn = document.getElementById('prev-btn');
+      const nextBtn = document.getElementById('next-btn');
+      const fsBtn = document.getElementById('fs-btn');
+      const counter = document.getElementById('slide-counter');
+      const progressFill = document.getElementById('progress-fill');
+      const liveStatus = document.getElementById('live-status');
+      const viewport = document.getElementById('slides-viewport');
 
-    function showSlide(index) {
-      if (index < 1) index = 1;
-      if (index > totalSlides) index = totalSlides;
-      currentSlide = index;
+      const zoomDialog = document.getElementById('zoom-dialog');
+      const zoomImg = document.getElementById('zoom-img');
+      const zoomTitle = document.getElementById('zoom-title');
+      const closeZoom = document.getElementById('close-zoom');
 
-      document.querySelectorAll('.slide').forEach((slide, i) => {
-        slide.classList.toggle('active', i + 1 === currentSlide);
+      let current = 0;
+
+      // Build slide selector buttons
+      const dotButtons = slides.map((slide, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'dot-btn';
+        btn.textContent = String(idx + 1);
+        btn.setAttribute('aria-label', `Diapositiva ${idx + 1}: ${slide.dataset.title}`);
+        btn.addEventListener('click', () => goTo(idx));
+        dotsContainer.appendChild(btn);
+        return btn;
       });
 
-      document.getElementById('slide-indicator').textContent = `${currentSlide} / ${totalSlides}`;
-      document.getElementById('prev-btn').disabled = (currentSlide === 1);
-      document.getElementById('next-btn').disabled = (currentSlide === totalSlides);
-    }
+      function goTo(index) {
+        current = Math.max(0, Math.min(total - 1, index));
+        slides.forEach((s, i) => s.classList.toggle('active', i === current));
+        dotButtons.forEach((b, i) => {
+          if (i === current) b.setAttribute('aria-current', 'step');
+          else b.removeAttribute('aria-current');
+        });
+        counter.textContent = `${current + 1} / ${total}`;
+        progressFill.style.width = `${((current + 1) / total) * 100}%`;
+        prevBtn.disabled = current === 0;
+        nextBtn.disabled = current === total - 1;
+        liveStatus.textContent = `Diapositiva ${current + 1} de ${total}: ${slides[current].dataset.title}`;
+        viewport.scrollTop = 0;
+      }
 
-    document.getElementById('prev-btn').addEventListener('click', () => showSlide(currentSlide - 1));
-    document.getElementById('next-btn').addEventListener('click', () => showSlide(currentSlide + 1));
+      prevBtn.addEventListener('click', () => goTo(current - 1));
+      nextBtn.addEventListener('click', () => goTo(current + 1));
 
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
-        showSlide(currentSlide + 1);
-      } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
-        showSlide(currentSlide - 1);
-      } else if (e.key === 'f' || e.key === 'F') {
+      fsBtn.addEventListener('click', () => {
         if (!document.fullscreenElement) {
           document.documentElement.requestFullscreen().catch(() => {});
         } else {
           document.exitFullscreen().catch(() => {});
         }
-      }
-    });
+      });
 
-    showSlide(1);
+      // Accessible Tablists inside slides
+      document.querySelectorAll('[data-tabs]').forEach((group) => {
+        const tabs = Array.from(group.querySelectorAll('[role="tab"]'));
+        const panels = Array.from(group.querySelectorAll('[role="tabpanel"]'));
+
+        function activateTab(tab) {
+          tabs.forEach((t, idx) => {
+            const selected = t === tab;
+            t.setAttribute('aria-selected', String(selected));
+            t.tabIndex = selected ? 0 : -1;
+            panels[idx].hidden = !selected;
+          });
+        }
+
+        tabs.forEach((tab, idx) => {
+          tab.addEventListener('click', () => activateTab(tab));
+          tab.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+              e.stopPropagation();
+              const dir = e.key === 'ArrowRight' ? 1 : -1;
+              const next = tabs[(idx + dir + tabs.length) % tabs.length];
+              activateTab(next);
+              next.focus();
+            }
+          });
+        });
+      });
+
+      // Native dialog lightbox for charts
+      document.querySelectorAll('.figure-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const src = btn.dataset.zoomSrc;
+          const caption = btn.dataset.zoomCaption || 'Gráfico ampliado';
+          const imgEl = btn.querySelector('img');
+          zoomImg.src = src;
+          zoomImg.alt = imgEl ? imgEl.alt : caption;
+          zoomTitle.textContent = caption;
+          zoomDialog.showModal();
+        });
+      });
+
+      closeZoom.addEventListener('click', () => zoomDialog.close());
+      zoomDialog.addEventListener('click', (e) => {
+        if (e.target === zoomDialog) zoomDialog.close();
+      });
+
+      // Global keyboard navigation
+      document.addEventListener('keydown', (e) => {
+        if (zoomDialog.open) return;
+        const activeTag = document.activeElement ? document.activeElement.tagName : '';
+        if (e.key === 'ArrowRight' || e.key === 'PageDown') {
+          goTo(current + 1);
+        } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+          goTo(current - 1);
+        } else if (e.key === 'Home') {
+          goTo(0);
+        } else if (e.key === 'End') {
+          goTo(total - 1);
+        } else if (e.key === ' ' && activeTag !== 'BUTTON') {
+          e.preventDefault();
+          goTo(current + 1);
+        } else if (e.key === 'f' || e.key === 'F') {
+          fsBtn.click();
+        }
+      });
+
+      goTo(0);
+    })();
   </script>
 </body>
 </html>

@@ -1,0 +1,9 @@
+comparacion,metrica,diferencia_observada,ic95_inferior,ic95_superior,excluye_cero
+Logística con país − Logística sin país,ROC-AUC,0.05665656645710926,0.04565562324248749,0.06763334884450894,True
+Logística con país − Logística sin país,Accuracy,0.04437400950871628,0.030375066032752196,0.05837955625990496,True
+Logística con país − Logística sin país,F1 macro,0.04451073855908472,0.030519054853634865,0.05857069758734909,True
+Logística con país − Logística sin país,Sensibilidad (sin cuenta),0.05879237288135597,0.038422075704350314,0.07984795968685178,True
+Logística con país − RF ajustado sin país,ROC-AUC,0.044208276776624866,0.03086106263526122,0.05756396889807939,True
+Logística con país − RF ajustado sin país,Accuracy,0.03275224511357633,0.017432646592710044,0.04780771262546224,True
+Logística con país − RF ajustado sin país,F1 macro,0.03274609828481878,0.017572763962380576,0.04782307948163949,True
+Logística con país − RF ajustado sin país,Sensibilidad (sin cuenta),0.030720338983050932,0.009557575441827944,0.053020107318654565,True
